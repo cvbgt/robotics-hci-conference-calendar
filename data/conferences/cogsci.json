@@ -1,6 +1,6 @@
 {
   "acronym": "CogSci",
-  "fullname": "Annual Meeting of the Cognitive Science Society",
+  "fullname": "Annual Meeting of the Cognitive Science Society (CogSci 2027)",
   "kiise": null,
   "bk21": true,
   "excellentSources": [
@@ -18,10 +18,10 @@
   "start": "2027-07-28",
   "end": "2027-07-31",
   "dates": "2027.07.28 – 2027.07.31",
-  "location": "Bilbao, Spain",
-  "registration": "미공개",
+  "location": "Bilbao, Spain (Euskalduna Bilbao Convention Centre)",
+  "registration": "등록 마감 미공개 · 논문·심포지엄·워크숍·튜토리얼 제출 2027.02.01 마감",
   "website": "https://cognitivesciencesociety.org/cogsci-2027/",
-  "notes": "공식 목록 등재 확인. 등록·제출 마감은 미확인.",
+  "notes": "2026-11-23 공식 2027 제출 공고 확인. 논문은 PCS, 심포지엄·워크숍·튜토리얼은 OpenReview로 제출. 등록 마감·키노트는 미공개. 2026-11-30 공식 확인: 수정된 범위·사전 선별 절차와 짧은 초록 접수 불가 안내 반영. 새 Speakers 메뉴의 본문은 CogSci 2026이므로 2027 키노트로 옮기지 않음.",
   "tags": [
     "HCI"
   ],
@@ -33,10 +33,24 @@
   "repSources": [],
   "repAsOf": null,
   "sources": [
-    "https://cognitivesciencesociety.org/cogsci-2027/"
+    "https://cognitivesciencesociety.org/cogsci-2027/",
+    "https://cognitivesciencesociety.org/submissions/",
+    "https://cognitivesciencesociety.org/submissions-faq/"
   ],
   "future": [],
   "keynotes": [],
-  "program": [],
-  "paperProcess": []
+  "program": [
+    "대면 개최 · 논문 구두·포스터 발표, 기고 심포지엄, 사전 워크숍·튜토리얼"
+  ],
+  "paperProcess": [
+    "논문은 PCS 제출 · 본문 6쪽 이내(참고문헌 분량 제한 없음) · 이중 익명 심사",
+    "기고 심포지엄·사전 워크숍·튜토리얼 제안은 OpenReview 제출",
+    "제출 접수 2026-11-20~2027-02-01 (자정 UTC-11)",
+    "채택 통보 2027년 4월 초 · 최종본 제출 마감 2027-05-07 (자정 UTC-11)",
+    "채택 시 최소 저자 1명 사전등록·현장 참석 필요 · 단독 Member Abstract 접수 유형 폐지",
+    "인지 이론·기제·표상과의 실질적 연결이 필요하며, AI 성능 개선만을 다룬 논문 등은 범위 밖으로 사전 선별될 수 있음 · 데스크 거절은 두 번째 검토자가 확인",
+    "짧은 초록 단독 제출 불가 · 논문 또는 심포지엄 제출로 발표 신청"
+  ],
+  "paperDeadline": "2027-02-01",
+  "timezone": "UTC-11"
 }

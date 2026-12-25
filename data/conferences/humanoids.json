@@ -21,30 +21,30 @@
   "registration": "얼리버드 종료 · 일반(온라인) 등록 마감 2026.12.04 · 현장등록 12.05–12.09",
   "regDeadline": "2026-12-04",
   "website": "https://2026.ieee-humanoids.org/",
-  "notes": "25주년. 휴머노이드 대표 학회. 얼리버드 마감은 공식 페이지 간 10/20(배너·CFP)과 10/26(등록 페이지)로 불일치하나 모두 지남. NIST와 Loco-Manipulation Challenge(12/6–9) 운영.",
+  "notes": "25주년. 휴머노이드 대표 학회. 얼리버드 마감은 공식 페이지 간 10/20(배너·CFP)과 10/26(등록 페이지)로 불일치하나 모두 지남. NIST와 Loco-Manipulation Challenge(12/6–9) 운영. 2026-12-07 확인. 연사 소개에 기조강연·대담 초록이 추가됐다.",
   "keynotes": [
     {
       "name": "RJ Scaringe",
       "affiliation": "Rivian 창업자·CEO / Mind Robotics 창업자 / ALSO 공동창업자",
-      "topic": ""
+      "topic": "Doug Field와의 대담. 제조 현장에서 AI 로봇을 안정적으로 운용하는 조건"
     },
     {
       "name": "Jerry Pratt",
       "affiliation": "Persona AI (CTO)",
-      "topic": ""
+      "topic": "휴머노이드 제어의 과거·현재·미래와 성능·신뢰성의 절충"
     },
     {
       "name": "Moritz Bächer",
       "affiliation": "Disney Research (Robotics Lab Director)",
-      "topic": ""
+      "topic": "로봇 캐릭터의 동작과 자율 행동을 위한 물리 AI"
     },
     {
       "name": "Rong Xiong",
       "affiliation": "Zhejiang University",
-      "topic": ""
+      "topic": "다양한 산업 현장으로 일반화하는 휴머노이드 체화 지능"
     }
   ],
-  "keynotesNote": "키노트 연사 4명 공개. 발표 주제는 미공개.",
+  "keynotesNote": "공식 프로그램에 기조강연 3건과 RJ Scaringe·Doug Field 대담의 주제가 공개됐다.",
   "program": [
     "12/6: 공개 포럼(public forums)",
     "12/7: 워크숍·튜토리얼",

@@ -21,12 +21,12 @@
   "registration": "얼리버드 등록 마감 2026.11.19 · Open Poster 10.27 / 최종본 11.17",
   "regDeadline": "2026-11-19",
   "website": "https://mems27.org/",
-  "notes": "MEMS 최고 권위. 유연/소프트 센서·액추에이터 미세소자.",
+  "notes": "MEMS 최고 권위. 유연/소프트 센서·액추에이터 미세소자. 2026-11-23 공식 확인: Speakers 페이지에서 Stephen Hart 발표 제목·초록 확인.",
   "keynotes": [
     {
       "name": "Stephen Hart",
       "affiliation": "University College London (UCL), UK",
-      "topic": ""
+      "topic": "유전체 읽기·쓰기·전달: 유전의학 30년과 앞으로의 공학 과제"
     },
     {
       "name": "Seong-Hyok Sean Kim",
@@ -49,7 +49,7 @@
       "topic": "운동 인덕턴스 검출기의 발명과 우주 임무 적용"
     }
   ],
-  "keynotesNote": "Plenary 연사 5명 공개. Stephen Hart의 발표 주제는 미공개; 나머지 주제는 한국어 요약.",
+  "keynotesNote": "Plenary 연사 5명과 발표 주제 공개. 주제는 한국어 요약. 기술 세션별 초청 산업체 발표 7건은 Industry Speakers 페이지에 별도 공개.",
   "paperProcess": [
     "초록 PDF 마감 2026-08-06 (모든 마감 23:59 HST)",
     "채택 통보 2026-10-13 · 저자 수락 회신 2026-10-15",
@@ -61,7 +61,8 @@
     "https://mems27.org/",
     "https://mems27.org/authors/deadlines.html",
     "https://mems27.org/attendees/registration.html",
-    "https://mems27.org/program/speakers.html"
+    "https://mems27.org/program/speakers.html",
+    "https://mems27.org/program/industry_speakers.html"
   ],
   "tags": [
     "MEMS",

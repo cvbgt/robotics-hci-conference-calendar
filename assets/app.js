@@ -1,6 +1,6 @@
 // confcal — 학회 일정 대시보드 (data-driven, no build, file://-friendly)
 // 데이터는 data/items.js 가 window.DATA 로 주입. 상태/D-day는 '오늘' 기준으로 매번 자동 계산.
-// 단일 보기: 날짜별 아젠다(월 그룹 세로 목록). 행에 카드 수준 정보를 풍부하게 담는다.
+// 보기 둘: 마감순 목록(학회마다 한 줄, 가까운 마감 먼저)과 개최 일정(날짜별 아젠다 표).
 const search = document.getElementById('search');
 const catBox = document.getElementById('category-filter');
 const tagBox = document.getElementById('tag-filters');
@@ -10,10 +10,16 @@ const hidePastEl = document.getElementById('hidePast');
 const hideTbdEl = document.getElementById('hideTbd');
 const tierOnlyEl = document.getElementById('tierOnly');
 const agendaEl = document.getElementById('agenda');
-const deadlinesEl = document.getElementById('deadlines');
+const fieldEl = document.getElementById('field-filter');
+const fieldChipsEl = document.getElementById('field-chips');
+const listEl = document.getElementById('deadline-list');
+const pastEl = document.getElementById('past-events');
+const pastListEl = document.getElementById('past-list');
+const noticeEl = document.getElementById('board-notice');
 const searchModeEl = document.getElementById('search-mode');
 const figureEl = document.getElementById('figure');
 
+const DATA_LOADED = Array.isArray(window.DATA);   // 못 받은 것과 0건은 다르다
 const DATA = (window.DATA || []).slice();
 
 // 오늘(자정) — 브라우저에서 열 때마다 갱신되므로 D-day가 항상 최신
@@ -178,24 +184,38 @@ function renderTagButtons(hits) {
   const scope = DATA.filter((d, idx) => (!hits || hits.has(idx))
     && (!activeCat || d.category === activeCat) && matchesReputationFilters(d));
   const counts = countTags(scope, activeTiers, activeKeywords);
+  renderFieldOptions(counts);
+  // 켜진 분야는 닫힌 필터에 숨지 않고 제목 옆에서 보이고 지워진다.
+  fieldChipsEl.innerHTML = UMBRELLAS.filter(t => activeKeywords.includes(t))
+    .map(t => `<button type="button" class="tag-btn on field-chip" data-drop-field="${esc(t)}" aria-label="${esc(t)} 분야 지우기">${esc(t)} ${ConfcalIcon('x')}</button>`).join('');
   tagBox.innerHTML = btn('전체 태그', '', !activeTiers.length && !activeKeywords.length, 'data-tag')
     + [...TIERS, ...UMBRELLAS].map(t => btn(`${esc(t)} <span class="n">${counts[t]}</span>`, t,
       (TIERS.includes(t) ? activeTiers : activeKeywords).includes(t), 'data-tag')).join('');
 }
+// 분야 하나 고르기. 태그바에서 둘 이상 골랐으면 그 사실을 말하고, 여기서 고르면 하나로 바꾼다.
+function renderFieldOptions(counts) {
+  const several = activeKeywords.length > 1;
+  fieldEl.innerHTML = '<option value="">전체 분야</option>'
+    + (several ? `<option value="*" hidden>여러 분야 ${activeKeywords.length}</option>` : '')
+    + UMBRELLAS.map(t => `<option value="${esc(t)}">${esc(t)} (${counts[t]})</option>`).join('');
+  fieldEl.value = several ? '*' : activeKeywords[0] || '';
+}
 function saveFilters() {
   try {
-    localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({category: activeCat, tiers: activeTiers,
-      keywords: activeKeywords, hidePast: hidePastEl.checked, hideTbd: hideTbdEl.checked, tierOnly: tierOnlyEl.checked}));
+    localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(currentFilters()));
   } catch (_) { /* 저장이 차단되어도 현재 화면은 계속 동작한다. */ }
 }
 function restoreFilters() {
   let raw;
   try { raw = JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY)); } catch (_) { raw = null; }
+  useFilters(raw);
+}
+function useFilters(raw) {
   const state = ConferenceTags.cleanState(raw, CATS);
   activeCat = state.category; activeTiers = state.tiers; activeKeywords = state.keywords;
   hidePastEl.checked = state.hidePast; hideTbdEl.checked = state.hideTbd; tierOnlyEl.checked = state.tierOnly;
 }
-function selectTag(tag, toggle = true) {
+function selectTag(tag, toggle = true, focusTarget = null) {
   if (!tag) { activeTiers = []; activeKeywords = []; }
   else {
     const group = TIERS.includes(tag) ? activeTiers : activeKeywords;
@@ -204,17 +224,19 @@ function selectTag(tag, toggle = true) {
     if (index < 0) group.push(tag);
     else if (toggle) group.splice(index, 1);
   }
-  saveFilters(); render();
-  [...tagBox.querySelectorAll('button')].find(b => b.dataset.tag === tag)?.focus({preventScroll: true});
+  filtersChanged();
+  if (focusTarget) focusTarget().focus();
+  else [...tagBox.querySelectorAll('button')].find(b => b.dataset.tag === tag)?.focus({preventScroll: true});
 }
 function keywordChips(d) {
-  return umbrellasFor(d).map(t => `<button type="button" class="ag-tag" data-filter-tag="${esc(t)}" aria-pressed="${activeKeywords.includes(t)}" aria-label="${esc(t)} 태그 적용">#${esc(t)}</button>`).join('');
+  return umbrellasFor(d).map(t => `<button type="button" class="ag-tag" data-filter-tag="${esc(t)}" aria-pressed="${activeKeywords.includes(t)}" aria-label="${esc(t)} 태그 적용"><span>#${esc(t)}</span></button>`).join('');
 }
 
 // ── 필터 + 렌더 ──────────────────────────────────────────
 // ── 검색 레이어 (static-derived-doc 블루프린트의 search = minisearch 7.2.0) ──
 // 색인은 페이지가 이미 들고 있는 window.DATA 에서만 만든다(빌드된 색인 아티팩트 없음).
 // http(표면 탭)에서는 접두어·오타 허용·관련도 순, file:// 에서는 기존 부분문자열로 자동 강등.
+const placeAliases = location => window.PLACES ? PLACES.korean(location) : '';
 const SEARCH = ConfcalSearch.create({
   documents: DATA,
   fields: ['acronym', 'fullname', 'location', 'dates', 'notes', 'tags', 'category', 'future', 'placeAliases'],
@@ -223,7 +245,7 @@ const SEARCH = ConfcalSearch.create({
     acronym: d.acronym, fullname: d.fullname, location: d.location,
     dates: d.dates, notes: d.notes, tags: d.tags, category: d.category,
     future: (d.future || []).map(f => [f.year, f.location, f.dates]),
-    placeAliases: [d.location, ...(d.future || []).map(f => f.location)].map(PLACES.korean)
+    placeAliases: [d.location, ...(d.future || []).map(f => f.location)].map(placeAliases)
   }),
   onModeChange: (mode, note) => { showSearchMode(mode, note); render(); }
 });
@@ -258,51 +280,51 @@ function getFiltered() {
 }
 
 function render() {
+  const hits = SEARCH.match(search.value);
+  renderTagButtons(hits);
+  renderFilterSummary();
+  if (view === 'events') renderEvents(); else renderDeadlineList(hits);
+  if (!performance.getEntriesByName('confcal-first-render').length) performance.mark('confcal-first-render');
+}
+// 조건이 바뀌면 목록은 처음부터 다시 읽는다.
+function filtersChanged() { listShown = pastShown = PAGE; noticeEl.hidden = true; saveFilters(); render(); }
+
+// 닫힌 필터도 몇 개가 켜졌는지 말한다.
+function renderFilterSummary() {
+  const active = [activeCat, ...TIERS.filter(t => activeTiers.includes(t)),
+    ...UMBRELLAS.filter(t => activeKeywords.includes(t)), tierOnlyEl.checked && '평판 A 이상'].filter(Boolean);
+  document.getElementById('filter-summary').textContent = active.length ? `필터 ${active.length} · ${active.join(' · ')}` : '필터';
+}
+function clearConditions() {
+  search.value = ''; activeCat = null; activeTiers = []; activeKeywords = []; tierOnlyEl.checked = false;
+  catBox.value = ''; filtersChanged(); search.focus();
+}
+const CLEAR_BUTTON = '<button type="button" class="quiet-btn" data-clear>검색어와 필터 지우기</button>';
+const LOAD_FAILED = '<p class="empty">학회 일정을 불러오지 못했습니다. <button type="button" class="quiet-btn" data-reload>일정 다시 불러오기</button></p>';
+
+function renderEvents() {
   const { rows, hidden } = getFiltered();
-  renderTagButtons(SEARCH.match(search.value));
   renderAgenda(rows, hidden);
-  renderDeadlines();
-  renderNextEvent(rows);
-  const filterLabel = [activeCat, ...TIERS.filter(t => activeTiers.includes(t)), ...UMBRELLAS.filter(t => activeKeywords.includes(t)), tierOnlyEl.checked && '평판 A 이상'].filter(Boolean).join(' · ') || '전체 분야';
-  document.getElementById('filter-summary').textContent = '필터 · ' + filterLabel;
-  document.getElementById('hide-summary').textContent = [hidePastEl.checked && '종료', hideTbdEl.checked && '미정'].filter(Boolean).join('·') + (hidePastEl.checked || hideTbdEl.checked ? ' 숨김' : '전체 일정');
   renderMonthChart(rows);
   // 행 수가 아니라 학회 수를 센다 — 향후 개최판 행(ICRA 2027 …)은 같은 학회의 다른 판이다.
   const confs = new Set(rows.map(d => d._idx)).size;
   const editions = rows.filter(d => d._edition).length;
+  listSummaryEl.textContent = DATA_LOADED ? `${confs}개 학회 · 개최일순` : '';
   countEl.textContent = `${confs} / ${DATA.length} 개 학회` + (editions ? ` · 향후 개최판 ${editions}행` : '');
-  if (!performance.getEntriesByName('confcal-first-render').length) performance.mark('confcal-first-render');
 }
 
-// 다음 개최 카드의 사전등록 줄 — 개최 D-day 와 나란히 등록 D-day 를 보여 준다.
-// 마감일이 없으면 '미공개', 지났으면 '마감'으로 말해 빈칸으로 남기지 않는다.
-function nextRegLine(d) {
-  const rs = regStatus(d);
-  const chip = rs ? rs.label : '미공개';
-  const when = rs ? `<span class="next-reg-date">${esc(dotDate(d.regDeadline))}</span>` : '';
-  return `<span class="next-reg"><span class="next-reg-k">사전등록</span><span class="reg-chip ${rs ? rs.state : 'unknown'}">${esc(chip)}</span>${when}</span>`;
-}
-
-// 가장 가까운 개최는 과거 표시 여부와 관계없이 현재/예정 중에서 찾는다.
-function renderNextEvent(rows) {
-  const d = rows.filter(item => ['ongoing','upcoming'].includes(statusOf(item)))
-    .sort((a,b) => parse(a.start) - parse(b.start))[0];
-  const el = document.getElementById('next-event');
-  el.innerHTML = d ? `<h2>${statusOf(d) === 'ongoing' ? '진행중' : '다음 개최'}</h2>
-    <button type="button" class="next-open" data-idx="${d._idx}" data-row="${ROWS.indexOf(d)}" aria-label="${esc(d.acronym)} ${esc(d.dates)} ${esc(d.location || '장소 미정')} ${statusOf(d) === 'ongoing' ? '진행중' : 'D-' + ddays(d)} 개최 상세 보기">
-      <span class="next-name">${esc(d.acronym)}${d._edition ? ' ' + d._edition : ''}${excellentBadge(d)}</span><span class="next-day">${statusOf(d) === 'ongoing' ? '진행중' : 'D-' + ddays(d)}</span>
-      <span class="next-dates">${esc(d.dates)}</span><span class="next-loc">${esc(d.location || '장소 미정')}</span>
-      ${nextRegLine(d)}
-    </button>` : '<h2>다음 개최</h2><p class="rail-empty">현재 조건에서 예정된 개최가 없습니다.</p>';
-}
+// 같은 해 안의 기간은 끝 연도를 되풀이하지 않는다(2027.01.04 – 01.08). 다른 표기는 원문 그대로다.
+function shortRange(dates) { return String(dates || '').replace(/^(\d{4})(\.\d{2}\.\d{2}\s*[–-]\s*)\1\./, '$1$2'); }
 
 // ── 명시된 제출 절차를 행동별 마감으로 편다 ───────────────────
 // 정본 문자열을 바꾸지 않는다. 통보/개시를 제외하며 시각·트랙은 상세 원문에 남긴다.
 function actionDeadlines(d) {
   const result = [];
   const process = d.paperProcess || [];
-  const timeIn = text => (text.match(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AoE|UTC(?:[+-]\d{1,2})?|PST|PDT|PT|HST|KST))?|\b\d{1,2}시|\b(?:AoE|UTC(?:[+-]\d{1,2})?|PST|PDT|PT|HST|KST)\b/gi) || []).join(' ');
-  const globalTime = timeIn(process.find(text => /모든 마감/.test(text)) || '') || d.timezone || '';
+  const timeIn = text => (text.match(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AP]M\b)?(?:\s*(?:AoE|UTC(?:[+-]\d{1,2})?|PST|PDT|PT|HST|KST))?|\b\d{1,2}시|(?:자정|정오)(?:\s*(?:AoE|UTC(?:[+-]\d{1,2})?|PST|PDT|PT|HST|KST))?|\b(?:AoE|UTC(?:[+-]\d{1,2})?|PST|PDT|PT|HST|KST)\b/gi) || []).join(' ');
+  const globalTime = timeIn(process.find(text => /모든 마감/.test(text)) || '');
+  // timezone 필드는 구조화된 초록·논문 마감의 것이다. 다른 행동의 마감에 옮겨 적지 않는다.
+  const zoneOf = date => [d.abstractDeadline, d.paperDeadline].includes(date) && d.timezone || '';
   const add = (date, label, kind, detail, time = '') => {
     const parsed = parse(date);
     if (!parsed || ymd(parsed) !== date) return;
@@ -351,7 +373,7 @@ function actionDeadlines(d) {
         }
         if (!date || excluded.test(label) || !action.test(label)) continue;
         const last = dates[i];
-        const time = timeIn(part.slice(last.index + last[0].length, dates[i+1]?.index)) || globalTime;
+        const time = timeIn(part.slice(last.index + last[0].length, dates[i+1]?.index)) || globalTime || zoneOf(date);
         add(date, label, kindOf(label), text, time);
       }
     }
@@ -370,22 +392,138 @@ function actionDeadlines(d) {
   return result;
 }
 
-function renderDeadlines() {
-  const hits = SEARCH.match(search.value);
-  const items = DATA.flatMap((d, idx) => {
-    if ((hits && !hits.has(idx)) || (activeCat && d.category !== activeCat) || !matchesSelectedTags(d) || !matchesReputationFilters(d)) return [];
-    return actionDeadlines(d).map(item => ({...item, d, idx, days: Math.round((parse(item.date) - TODAY) / 86400000)}));
-  }).filter(item => item.days >= 0 && item.days <= 30)
-    .sort((a,b) => a.days - b.days || a.d.acronym.localeCompare(b.d.acronym));
-  const head = `<div class="deadline-head"><h2 id="deadline-title">30일 안 마감 <span class="rail-n">${items.length}건</span></h2><span class="deadline-window">${dotDate(ymd(TODAY))}부터 · 제출·등록</span></div>`;
-  const button = ({d,idx,date,label,kind,days,detail,time}) => `<button type="button" class="dl-item cat-${catSlug(d.category)}" data-idx="${idx}" data-acronym="${esc(d.acronym)}" data-date="${date}" title="${esc(detail)}${time ? ' · ' + esc(time) : ''}">
-    <span class="dl-dday ${days === 0 ? 'today' : ''}">${days === 0 ? '오늘' : 'D-' + days}</span>
-    <span class="dl-content"><span class="dl-acr">${esc(d.acronym)}${excellentBadge(d)}</span><span class="dl-action">${esc(label)}${umbrellasFor(d).includes('확인필요') ? ' · 확인필요' : ''}</span></span>
-    <span class="dl-meta"><span>${dotDate(date).slice(5)}</span><span>${kind}</span></span>
-  </button>`;
-  deadlinesEl.innerHTML = head + (items.length
-    ? `<div class="dl-list">${items.slice(0,4).map(button).join('')}</div>${items.length > 4 ? `<details class="deadline-more"><summary>나머지 ${items.length - 4}건 보기</summary><div class="dl-list">${items.slice(4).map(button).join('')}</div></details>` : ''}`
-    : `<p class="rail-empty">현재 조건에서 30일 안에 공개된 마감이 없습니다.</p>`);
+// ── 마감순 목록 ─────────────────────────────────────────
+// 학회마다 한 줄이고, 줄의 자리는 아직 남은 마감 가운데 가장 이른 것이 정한다.
+const PAGE = 20;
+let listShown = PAGE, pastShown = PAGE;
+const listSummaryEl = document.getElementById('list-summary');
+
+const dayLabel = days => days === 0 ? '오늘' : `D-${days}`;
+// 이름만으로 무엇을 하는 마감인지 모르는 원문(예: 'E-Rights', '얼리버드')에는 종류를 붙인다.
+const KIND_WORDS = {'제출': /제출|마감|기한|신청/, '등록': /등록/};
+function actionText(label, kind) { return KIND_WORDS[kind] && !KIND_WORDS[kind].test(label) ? `${label} ${kind}` : label; }
+// 정확한 날짜와 공지된 시각. 시간대만 있으면 시각은 모른다고 적고, 원문에 시각이 있는데
+// 이 마감의 것인지 확실하지 않으면 미공개라고 단정하지 않고 원문을 가리킨다.
+const CLOCK = /\d{1,2}:\d{2}|\d{1,2}시(?!스)|자정|정오/;
+function exactText({date, time, detail}) {
+  const unknown = CLOCK.test(time || '') ? '' : CLOCK.test(detail || '') ? '시각은 상세 원문에서 확인' : '시각 미공개';
+  return [dotDate(date), time, unknown].filter(Boolean).join(' · ');
+}
+// AoE 는 한국보다 21시간 늦다. 시각 하나가 분명할 때만 한국 시각을 적고, 자정처럼 날이 모호한 말은 옮기지 않는다.
+function koreanTime(date, time) {
+  const m = /^(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]M)?\s*AoE$/i.exec(time);
+  if (!m || +m[2] > 59 || (m[3] ? +m[1] < 1 || +m[1] > 12 : +m[1] > 23)) return '';
+  const hour = m[3] ? +m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0) : +m[1];
+  const [year, month, day] = date.split('-').map(Number);
+  const [on, at] = new Date(Date.UTC(year, month - 1, day, hour + 21, +m[2])).toISOString().split('T');
+  return `${dotDate(on)} ${at.slice(0, 5)}`;
+}
+function exactHtml(item) {
+  const korea = koreanTime(item.date, item.time || '');
+  return esc(exactText(item)) + (/\bAoE\b/i.test(item.time || '')
+    ? ` <span class="cf-zone">AoE는 지구에서 가장 늦은 시간대${korea ? ` · 한국 시각 ${korea}` : ''}</span>` : '');
+}
+function datedDeadlines(d) {
+  return actionDeadlines(d).map(item => ({...item, days: Math.round((parse(item.date) - TODAY) / 86400000)}))
+    .sort((a, b) => a.days - b.days);
+}
+const byName = (a, b) => a.d.acronym.localeCompare(b.d.acronym);
+function matchingConferences(hits) {
+  return DATA.flatMap((d, idx) => (hits && !hits.has(idx)) || (activeCat && d.category !== activeCat)
+    || !matchesSelectedTags(d) || !matchesReputationFilters(d) ? [] : [{d, idx, all: datedDeadlines(d)}]);
+}
+function groupConferences(hits) {
+  const groups = {open: [], unknown: [], past: []};
+  for (const item of matchingConferences(hits)) {
+    item.open = item.all.filter(x => x.days >= 0);
+    item.last = item.all.filter(x => x.days < 0).pop();
+    item.status = statusOf(item.d);
+    groups[item.open.length ? 'open' : item.last || item.status === 'past' ? 'past' : 'unknown'].push(item);
+  }
+  groups.open.sort((a, b) => a.open[0].days - b.open[0].days || byName(a, b));
+  const start = item => hasDatedSchedule(item.d) ? +parse(item.d.start) : Infinity;
+  groups.unknown.sort((a, b) => (start(a) === start(b) ? 0 : start(a) - start(b)) || byName(a, b));
+  const ended = item => Math.max(item.last ? +parse(item.last.date) : 0, item.status === 'past' ? +scheduleRange(item.d).end : 0);
+  groups.past.sort((a, b) => ended(b) - ended(a) || byName(a, b));
+  return groups;
+}
+// 마감이 공지됐지만 연도가 없거나 출처가 엇갈려 날짜로 읽지 못한 것은 '미공개'가 아니다.
+const UNREAD_DATE = /(?:마감|제출|제안)[^·]*(?:확인필요|\d{1,2}월\s*\d{1,2}일|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2})/;
+function needsDateCheck(d) { return !!(d.regDeadline && !parse(d.regDeadline)) || (d.paperProcess || []).some(text => UNREAD_DATE.test(text)); }
+function dueHtml({d, open, last, status}) {
+  const due = (head, what, rest = '', cls = '') => `<div class="cf-due"><span class="cf-dday ${cls}">${head}</span>${what}${rest}</div>`;
+  const regInvalid = d.regDeadline && !parse(d.regDeadline);
+  if (open.length) {
+    const [next, after] = open;
+    return due(dayLabel(next.days), `<span class="cf-what" title="${esc(next.detail)}">${esc(actionText(next.label, next.kind))}${umbrellasFor(d).includes('확인필요') ? ' · 확인필요' : ''}</span>
+      <span class="cf-exact">${exactHtml(next)}</span>`,
+      after ? `<span class="cf-more">마감 ${open.length - 1}건 더 · 다음 ${dotDate(after.date)}</span>` : '', next.days <= 7 ? 'soon' : '');
+  }
+  const reg = status !== 'past' && !regStatus(d) ? `<span class="cf-more">사전등록 ${regInvalid ? '확인 필요' : '미공개'}</span>` : '';
+  if (last || status === 'past') return due(status === 'past' ? '종료' : '마감 지남',
+    last ? `<span class="cf-what">${esc(actionText(last.label, last.kind))}</span><span class="cf-exact">${dotDate(last.date)}</span>` : '', reg, 'quiet');
+  return needsDateCheck(d) ? due('마감일 확인 필요', '<span class="cf-more">상세 원문에서 확인</span>', '', 'quiet') : due('마감 미공개', '', '', 'quiet');
+}
+// 향후 개최판 때문에 찾은 학회는 그 판을 적어 왜 나왔는지 보이게 한다.
+function matchedEdition(d) {
+  const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return '';
+  const has = parts => { const text = parts.join(' ').toLowerCase(); return terms.every(t => text.includes(t)); };
+  if (has([d.acronym, d.fullname, d.dates, d.location, placeAliases(d.location)])) return '';
+  const f = (d.future || []).find(f => f && f.year && has([f.year, f.dates, f.location, placeAliases(f.location), d.acronym]));
+  return f ? `<p class="cf-when">향후 개최 ${esc([f.year, f.dates, f.location].filter(Boolean).join(' · '))}</p>` : '';
+}
+function deadlineRow(item) {
+  const {d, idx, open} = item, next = open[0];
+  const site = safeUrl(d.website) ? dataLink(d.website, ConfcalIcon('external-link'), `class="ag-site" title="공식 웹페이지" aria-label="${esc(d.acronym)} 공식 웹페이지"`) : '';
+  return `<article class="cf-row${item.nearest ? ' nearest' : ''}" data-idx="${idx}" data-acronym="${esc(d.acronym)}"${next ? ` data-date="${next.date}" data-kind="${next.kind}"` : ''}>
+    <div class="cf-head"><button type="button" class="cf-name" title="${esc(d.fullname || '')}" aria-label="${esc(d.acronym)} 상세 보기">${esc(d.acronym)}</button>${isIntlInKorea(d) ? '<span class="krflag" title="한국 개최">🇰🇷</span>' : ''}${gradeMark(d)}${site}</div>
+    <div class="cf-info"><p class="cf-when">${['past', 'ongoing'].includes(item.status) ? `<strong class="cf-state">${item.status === 'past' ? '학회 종료' : '진행중'}</strong> · ` : ''}<span class="cf-dates">${esc(shortRange(d.dates) || '기간 미정')}</span> · <span class="cf-loc">${esc(d.location || '장소 미정')}</span></p>${matchedEdition(d)}</div>
+    ${dueHtml(item)}
+    <div class="cf-tags">${keywordChips(d)}</div>
+  </article>`;
+}
+function moreButton(total, shown, key) {
+  const left = total - shown;
+  return left > 0 ? `<button type="button" class="quiet-btn more-btn" data-more="${key}">학회 ${Math.min(PAGE, left)}개 더 보기 <span class="list-summary">남은 ${left}개</span></button>` : '';
+}
+function renderDeadlineList(hits) {
+  const {open, unknown, past} = groupConferences(hits);
+  const total = open.length + unknown.length + past.length;
+  open.forEach(item => { item.nearest = item.open[0].days === open[0].open[0].days; });   // 가장 가까운 날의 학회 묶음
+  const soon = open.reduce((n, item) => n + item.open.filter(x => x.days <= 30).length, 0);
+  listSummaryEl.textContent = DATA_LOADED ? `30일 안 ${soon}건 · ${total}개 학회` : '';
+  countEl.textContent = `${total} / ${DATA.length} 개 학회`;
+  const rows = [...open, ...unknown];
+  const unknownHead = `<h3 class="cf-group">마감 미공개·확인 필요 ${unknown.length}개</h3>`;
+  if (!DATA_LOADED) listEl.innerHTML = LOAD_FAILED;
+  else if (!total) listEl.innerHTML = `<p class="empty">조건에 맞는 학회가 없습니다. ${CLEAR_BUTTON}</p>`;
+  else if (!rows.length) listEl.innerHTML = `<p class="empty">조건에 맞는 학회는 모두 마감이 지났습니다. ${pastEl.open ? '' : `<button type="button" class="quiet-btn" data-show-past>지난 마감·종료 ${past.length}개 보기</button>`}</p>`;
+  else listEl.innerHTML = (open.length ? '' : '<p class="empty">조건에 맞는 학회 가운데 공개된 남은 마감이 없습니다.</p>')
+    + rows.slice(0, listShown).map((item, i) => (i === open.length ? unknownHead : '') + deadlineRow(item)).join('') + moreButton(rows.length, listShown, 'list');
+  pastEl.hidden = !past.length;
+  document.getElementById('past-count').textContent = `${past.length}개`;
+  pastListEl.innerHTML = pastEl.open ? past.slice(0, pastShown).map(deadlineRow).join('') + moreButton(past.length, pastShown, 'past') : '';
+}
+function showMore(key) {
+  const box = key === 'past' ? pastListEl : listEl;
+  const from = box.querySelectorAll('.cf-row').length;
+  if (key === 'past') pastShown = from + PAGE; else listShown = from + PAGE;
+  render();
+  box.querySelectorAll('.cf-name')[from]?.focus({preventScroll: true});
+}
+function deadlineClick(e) {
+  if (applyItemTag(e)) return;
+  const hit = selector => e.target.closest(selector);
+  if (hit('[data-more]')) showMore(hit('[data-more]').dataset.more);
+  else if (hit('[data-show-past]')) { pastEl.open = true; render(); pastListEl.querySelector('.cf-name')?.focus(); }
+  else if (!recoverClick(e)) rowToModal(e);
+}
+function recoverClick(e) {
+  if (e.target.closest('[data-clear]')) clearConditions();
+  else if (e.target.closest('[data-reload]')) location.reload();
+  else return false;
+  return true;
 }
 
 // ── 날짜별 아젠다 표 (월 그룹 · 열 정렬) ─────────────────────
@@ -411,12 +549,13 @@ function renderAgenda(rows, hidden) {
     .sort((a, b) => parse(a.start) - parse(b.start));
   const undated = rows.filter(d => !hasDatedSchedule(d));
 
+  if (!DATA_LOADED) { agendaEl.innerHTML = LOAD_FAILED; return; }
   if (!dated.length && !undated.length) {
     const why = [hidden.past.size && `종료 ${hidden.past.size}`, hidden.tbd.size && `미정 ${hidden.tbd.size}`].filter(Boolean).join(' · ');
     agendaEl.innerHTML = why
       ? `<p class="empty">조건에 맞는 학회가 없습니다 — ${why}건이 숨겨져 있습니다.
-           <button type="button" class="tag-btn" data-reveal>숨긴 항목 보기</button></p>`
-      : '<p class="empty">조건에 맞는 학회가 없습니다.</p>';
+           <button type="button" class="quiet-btn" data-reveal>숨긴 항목 보기</button></p>`
+      : `<p class="empty">조건에 맞는 학회가 없습니다. ${CLEAR_BUTTON}</p>`;
     return;
   }
 
@@ -450,7 +589,7 @@ function renderAgenda(rows, hidden) {
   }
 
   agendaEl.innerHTML =
-    `<div class="agenda-head"><h2>개최 일정</h2><span>${new Set(rows.map(d => d._idx)).size}개 학회 · 개최일순</span></div><div class="ag-scroll"><table class="ag-table" role="table">
+    `<div class="ag-scroll"><table class="ag-table t-dense" role="table">
        <thead role="rowgroup"><tr role="row">${COLUMNS.map(c => `<th scope="col" class="col-${c.key}">${c.label}</th>`).join('')}</tr></thead>
        <tbody role="rowgroup">${body}</tbody>
      </table></div>`;
@@ -481,13 +620,13 @@ function agendaRow(d) {
           : `<span class="ag-loc">${esc(d.location)}</span>`)
     : '<span class="ag-dim">—</span>';
 
-  // 상세를 가진 학회 표시 + 비고는 아이콘 하나로 접는다(전문은 상세 패널에 있다).
+  // 비고·공식 링크·키노트 수는 학회 이름과 겨루지 않게 행 오른쪽 끝에 모은다(전문은 상세 패널에 있다).
   const knN = (d.keynotes || []).filter(k => k && k.name).length;
-  const knMark = knN ? `<span class="ag-mark kn" title="키노트 ${knN}명 공개">${ConfcalIcon("mic")} ${knN}</span>` : '';
-  const noteMark = d.notes ? `<span class="ag-mark note" title="${esc(d.notes)}">${ConfcalIcon("info")}</span>` : '';
+  const knMark = knN ? `<span class="ag-kn">키노트 ${knN}명</span>` : '';
+  const noteMark = d.notes ? `<span class="ag-note" title="${esc(d.notes)}">${ConfcalIcon("info")}</span>` : '';
   const site = d.website ? dataLink(d.website, safeUrl(d.website) ? ConfcalIcon("external-link") : esc(d.website), 'class="ag-site" title="공식 웹페이지"') : '';
 
-  // 사전등록 칸은 상태 칸처럼 언제나 칩 하나로 읽힌다 — D-n·오늘·마감·미공개.
+  // 사전등록 칸은 상태 칸처럼 언제나 점과 글자 하나로 읽힌다 — D-n·오늘·마감·미공개.
   // 마감일이 없는 학회의 긴 등록 안내는 칸에 펼치지 않고 툴팁·상세 패널에 둔다.
   const regBad = !rs && d.regDeadline;
   const regChip = rs ? `<span class="reg-chip ${rs.state}">${esc(rs.label)}</span>`
@@ -499,15 +638,15 @@ function agendaRow(d) {
     ? `<span class="ag-ed${d._tentative ? ' tent' : ''}" title="${d._edition}년 개최판${d._tentative ? ' (잠정)' : ''}">${d._edition}</span>`
     : '';
   return `<tr class="ag-row s-${st}${d._edition ? ' is-edition' : ''} cat-${catSlug(d.category)}" data-idx="${d._idx}" data-row="${ROWS.indexOf(d)}" role="row">
-    <td role="cell" class="col-when"><span class="ag-dates">${esc(d.dates || '미정')}</span></td>
+    <td role="cell" class="col-when t-datecol"><span class="ag-dates">${esc(d.dates || '미정')}</span></td>
     <td role="cell" class="col-state"><span class="ag-status s-${st}">${esc(dlabel)}</span></td>
     <td role="cell" class="col-reg" title="${esc(d.registration || '')}">${regChip}${regText ? `<span class="reg-text">${regText}</span>` : ''}</td>
     <td role="cell" class="col-conf">
-      <span class="ag-head"><button type="button" class="ag-acr ag-detail" aria-label="${esc(d.acronym)}${d._edition ? ' ' + d._edition : ''} 상세 보기">${esc(d.acronym)}</button>${edition}${kr}${knMark}${noteMark}${site}${excellentBadge(d, true)}${reputationChip(d)}</span>
-      ${d.fullname ? `<span class="ag-full">${esc(d.fullname)}</span>` : ''}
+      <span class="ag-head"><button type="button" class="ag-acr ag-detail" aria-label="${esc(d.acronym)}${d._edition ? ' ' + d._edition : ''} 상세 보기">${esc(d.acronym)}</button>${edition}${kr}${gradeMark(d)}</span>
+      ${d.fullname ? `<span class="ag-full" title="${esc(d.fullname)}">${esc(d.fullname)}</span>` : ''}
     </td>
     <td role="cell" class="col-loc">${loc}</td>
-    <td role="cell" class="col-tags"><span class="ag-tags">${tags}</span></td>
+    <td role="cell" class="col-tags"><span class="ag-end"><span class="ag-tags">${tags}</span><span class="ag-tools">${noteMark}${site}${knMark}</span></span></td>
   </tr>`;
 }
 
@@ -532,7 +671,7 @@ function excellentBadge(d, interactive = false) {
   if (!isExcellent(d)) return '';
   const tag = interactive ? 'button' : 'span';
   const attr = interactive ? ` type="button" data-filter-tier="${tierFor(d)}" aria-pressed="${activeTiers.includes(tierFor(d))}" aria-label="${tierFor(d)} 태그 적용"` : '';
-  return `<${tag}${attr} class="excellent-badge" title="정보과학회·BK21 공인 우수학술대회 목록${d.bk21 ? ' · BK21 등재' : ''}">${esc(tierFor(d))}${d.kiise ? '' : ' · BK21'}</${tag}>`;
+  return `<${tag}${attr} class="excellent-badge" title="정보과학회·BK21 공인 우수학술대회 목록${d.bk21 ? ' · BK21 등재' : ''}"><span>${esc(tierFor(d))}${d.kiise ? '' : ' · BK21'}</span></${tag}>`;
 }
 function excellentDetail(d) {
   if (!isExcellent(d)) return '';
@@ -541,16 +680,30 @@ function excellentDetail(d) {
     <span class="excellent-sources">${(d.excellentSources || []).map(source => `${dataLink(source.url, `${esc(source.document)} (${esc(source.year)})`)} · ${esc(source.identity)}`).join('<br>')}</span></dd>`;
 }
 
-function reputationChip(d, showUnknown = false) {
+function reputationChip(d) {
   const parts = [];
   const tier = reputationTier(d);
   if (tier) parts.push(tier);
   if (d.core) parts.push(`CORE ${d.core}`);
   if (d.h5) parts.push(`h5 ${d.h5}`);
   if (d.acceptRate) parts.push(`채택률 ${d.acceptRate.value}% (${d.acceptRate.year})`);
-  if (!parts.length && !showUnknown) return '';
   const title = d.repAsOf ? `평판 정보 확인 ${d.repAsOf}` : '평판 정보';
   return `<span class="rep-chip${parts.length ? '' : ' rep-unknown'}" title="${esc(title)}">${esc(parts.join(' · ') || '등급 정보 없음')}</span>`;
+}
+
+// 표의 행에는 등급 하나만 둔다. h5·채택률 같은 지표는 상세의 평판 줄이 갖는다.
+function gradeMark(d) {
+  if (isExcellent(d)) return excellentBadge(d, true);
+  const grade = reputationTier(d) || (d.core ? `CORE ${d.core}` : '');
+  return grade ? `<span class="rep-chip" title="평판 등급">${esc(grade)}</span>` : '';
+}
+
+// 목록의 한 줄은 가장 이른 마감만 말하므로, 남은 마감 전부는 상세가 날짜순으로 갖는다.
+function remainingDeadlines(d) {
+  const open = datedDeadlines(d).filter(x => x.days >= 0);
+  return `<section class="m-due"><h3>남은 마감</h3>${open.length ? `<ul class="dl-list">${open.map(x =>
+    `<li class="dl-item" data-date="${x.date}" data-kind="${x.kind}"><span class="cf-dday ${x.days <= 7 ? 'soon' : ''}">${dayLabel(x.days)}</span><span>${esc(actionText(x.label, x.kind))}</span><span class="cf-exact">${exactHtml(x)}</span></li>`).join('')}</ul>`
+    : `<p class="dim-note">${needsDateCheck(d) ? '마감일 확인이 필요합니다. 아래 원문을 확인하세요.' : '공개된 남은 마감이 없습니다.'}</p>`}</section>`;
 }
 
 function detailHtml(d) {
@@ -606,11 +759,12 @@ function detailHtml(d) {
       <div class="m-badges">${badge}${d._tentative ? ' <span class="fut-tent">잠정</span>' : ''}</div>
     </div>
     <p class="m-full">${esc(d.fullname || '')}</p>
+    ${remainingDeadlines(d)}
     <dl class="m-fields">
       <dt>분류</dt><dd><span class="cat-chip">${esc(d.category)}</span></dd>
       ${excellentDetail(d)}
       <dt>분야 태그</dt><dd class="ag-tags m-tags">${keywordChips(d)}</dd>
-      <dt>평판</dt><dd class="m-reputation">${reputationChip(d, true)}
+      <dt>평판</dt><dd class="m-reputation">${reputationChip(d)}
         ${d.csrankings || d.scholarTop20 ? `<span class="rep-signals">${[d.csrankings && 'CSRankings 집계 학회', d.scholarTop20 && `Google Scholar ${d.scholarTop20} 상위 20`].filter(Boolean).map(esc).join(' · ')}</span>` : ''}
         ${d.repAsOf ? `<span class="rep-asof">확인 ${esc(d.repAsOf)}</span>` : ''}
         ${(d.repSources || []).length ? `<span class="rep-sources">${d.repSources.map((url, i) => dataLink(url, `지표 출처 ${i + 1}`)).join(' · ')}</span>` : ''}
@@ -633,28 +787,35 @@ function shortUrl(u) { try { return new URL(u).hostname.replace(/^www\./, ''); }
 
 // 키보드 사용자는 포커스가 곧 위치다. 열 때 패널로 옮기고, 열린 동안 Tab 을 패널 안에 가두고,
 // 닫으면 연 자리(행·마감 항목)로 돌려준다 — 안 그러면 Tab 이 가려진 배경 링크를 돌아다닌다.
-let modalOpener = null;
+let modalOpener = null, modalOpenerRow = null;
 let modalBackground = [];
-function openModal(d) {
+function openModal(d, addToHistory = true) {
   modalOpener = document.activeElement;
+  const row = modalOpener.closest?.('.cf-row, .ag-row');
+  modalOpenerRow = row && (row.matches('.cf-row') ? `.cf-row[data-idx="${row.dataset.idx}"] .cf-name` : `.ag-row[data-row="${row.dataset.row}"] .ag-detail`);
   modalBody.innerHTML = detailHtml(d);
   modalBody.className = 'cat-' + catSlug(d.category);  // 분류 색상 테마 적용
   modal.setAttribute('aria-label', `${d.acronym}${d._edition ? ' ' + d._edition : ''} 상세`);
   modal.hidden = false;
+  modal.querySelector('.modal-panel').scrollTop = 0;
   modalBackground = [...document.body.children].filter(el => el !== modal && !el.inert);
   modalBackground.forEach(el => { el.inert = true; });
   document.body.style.overflow = 'hidden';
+  if (addToHistory) pushRoute({view, conf: d.acronym, year: d._edition}, {detail: true});
   // 다음 프레임에 옮긴다 — Space 로 연 경우 keyup 이 닫기 버튼을 눌러 곧바로 닫는 브라우저가 있다
-  requestAnimationFrame(() => modal.querySelector('.modal-x').focus());
+  requestAnimationFrame(() => { if (!modal.hidden) modal.querySelector('.modal-x').focus(); });
 }
-function closeModal() {
+function hideModal() {
   modal.hidden = true;
   modalBackground.forEach(el => { el.inert = false; });
   modalBackground = [];
   document.body.style.overflow = '';
-  if (modalOpener && modalOpener.isConnected) modalOpener.focus();
+  // 열린 동안 목록이 다시 그려졌으면 같은 학회의 새 줄로 돌아간다.
+  const back = modalOpener?.isConnected ? modalOpener : modalOpenerRow && document.querySelector(modalOpenerRow);
+  back?.focus({preventScroll: true});
   modalOpener = null;
 }
+function closeModal() { hideModal(); leaveDetailRoute(); }
 function trapTab(e) {
   const f = [...modal.querySelectorAll('a[href], button')].filter(el => el.offsetParent !== null);
   if (!f.length) return;
@@ -672,7 +833,13 @@ document.addEventListener('keydown', e => {
 });
 
 // ── 이벤트 ──────────────────────────────────────────────
-catBox.addEventListener('change', () => { activeCat = catBox.value || null; saveFilters(); render(); });
+catBox.addEventListener('change', () => { activeCat = catBox.value || null; filtersChanged(); });
+fieldEl.addEventListener('change', () => { activeKeywords = fieldEl.value ? [fieldEl.value] : []; filtersChanged(); });
+const filterDoor = document.querySelector('#filters > summary');
+fieldChipsEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-drop-field]');
+  if (b) selectTag(b.dataset.dropField, true, () => fieldChipsEl.firstElementChild || filterDoor);
+});
 tagBox.addEventListener('click', e => {
   const b = e.target.closest('[data-tag]'); if (!b) return;
   selectTag(b.dataset.tag);
@@ -681,8 +848,9 @@ function applyItemTag(e) {
   const chip = e.target.closest('[data-filter-tag], [data-filter-tier]');
   if (!chip) return false;
   if (!modal.hidden) closeModal();
-  document.getElementById('filters').open = true;
-  selectTag(chip.dataset.filterTag || chip.dataset.filterTier, false);
+  // 고른 조건이 보이는 자리로 간다 — 분야는 제목 옆 칩, 등급은 필터 입구.
+  const field = chip.dataset.filterTag;
+  selectTag(field || chip.dataset.filterTier, false, () => [...fieldChipsEl.children].find(b => b.dataset.dropField === field) || filterDoor);
   return true;
 }
 modalBody.addEventListener('click', applyItemTag);
@@ -693,7 +861,7 @@ function rowToModal(e) {
   const el = e.target.closest('[data-idx]'); if (!el) return;
   const d = el.dataset.row !== undefined ? ROWS[+el.dataset.row] : DATA[+el.dataset.idx];
   if (d) {
-    const opener = el.matches('.ag-row') ? el.querySelector('.ag-detail') : el.matches('.next-open') ? el : null;
+    const opener = el.querySelector('.ag-detail, .cf-name');
     if (opener) opener.focus({preventScroll:true});
     openModal(d);
   }
@@ -701,6 +869,7 @@ function rowToModal(e) {
 agendaEl.addEventListener('click', e => {
   if (applyItemTag(e)) return;
   if (e.target.closest('[data-reveal]')) { revealHidden(); return; }
+  if (recoverClick(e)) return;
   rowToModal(e);
 });
 // 빈 결과의 복구 버튼 — 지금 결과를 0으로 만든 숨김 토글만 끈다. 나머지 필터는 그대로다.
@@ -717,11 +886,114 @@ agendaEl.addEventListener('keydown', e => {
     e.preventDefault(); rowToModal(e);
   }
 });
-deadlinesEl.addEventListener('click', rowToModal);
-document.getElementById('next-event').addEventListener('click', rowToModal);
+listEl.addEventListener('click', deadlineClick);
+pastListEl.addEventListener('click', deadlineClick);
+pastEl.addEventListener('toggle', () => { if (!pastEl.open || !pastListEl.childElementCount) render(); });
 
-search.addEventListener('input', render);
-[hidePastEl, hideTbdEl, tierOnlyEl].forEach(el => el.addEventListener('change', () => { saveFilters(); render(); }));
+search.addEventListener('input', filtersChanged);
+[hidePastEl, hideTbdEl, tierOnlyEl].forEach(el => el.addEventListener('change', filtersChanged));
+
+// ── 보기와 주소 ─────────────────────────────────────────
+// 마감순(주소 없음) · #events 개최 일정 · #usage 쓰는 법 · conf=<약칭>[&year=<판>] 상세.
+// 뒤로 가면 검색어·펼친 줄 수·스크롤 자리까지 떠난 그대로 돌아온다.
+let view = 'list';
+let lastSchedule = 'list';
+let closingDetail = false, queuedRoute = null;
+history.scrollRestoration = 'manual';
+
+function readRoute() {
+  const parts = location.hash.slice(1).split('&');
+  const value = key => {
+    const part = parts.find(p => p.startsWith(key + '='));
+    try { return part ? decodeURIComponent(part.slice(key.length + 1)) : null; } catch (_) { return ''; }
+  };
+  // 쓰는 법 안의 앵커(#as-…)는 쓰는 법에 머문다.
+  return {view: parts.includes('usage') || /^as-/.test(parts[0]) ? 'usage' : parts.includes('events') ? 'events' : 'list', conf: value('conf'), year: value('year')};
+}
+function routeUrl({view, conf, year}) {
+  const hash = [view !== 'list' && view, conf && 'conf=' + encodeURIComponent(conf), conf && year && 'year=' + year].filter(Boolean).join('&');
+  return location.pathname + location.search + (hash ? '#' + hash : '');
+}
+const currentFilters = () => ({category: activeCat, tiers: activeTiers, keywords: activeKeywords, hidePast: hidePastEl.checked, hideTbd: hideTbdEl.checked, tierOnly: tierOnlyEl.checked});
+function snapshot() { return {...history.state, y: scrollY, filters: currentFilters(), q: search.value, listShown, pastShown, pastOpen: pastEl.open}; }
+function rememberPlace() { if (!closingDetail) history.replaceState(snapshot(), ''); }
+function pushRoute(route, state = {}) {
+  if (closingDetail) { queuedRoute = [route, state]; return; }   // 앞 상세를 닫는 뒤로 가기가 끝난 뒤에 넣는다
+  rememberPlace();
+  history.pushState({...snapshot(), detail: false, ...state}, '', routeUrl(route));
+}
+function leaveDetailRoute() {
+  if (queuedRoute) { queuedRoute = null; return; }
+  if (closingDetail || !readRoute().conf) return;
+  if (history.state?.detail) { closingDetail = true; history.back(); }
+  else history.replaceState(history.state, '', routeUrl({view}));
+}
+function showView(next) {
+  view = next;
+  if (view !== 'usage') lastSchedule = view;
+  for (const [id, on] of [['schedule-panel', view !== 'usage'], ['usage-panel', view === 'usage'], ['deadline-view', view === 'list'], ['events-view', view === 'events'], ['legend', view === 'events']])
+    document.getElementById(id).hidden = !on;
+  document.querySelector('.footer-status').hidden = view === 'usage';
+  document.getElementById('list-title').textContent = view === 'events' ? '개최 일정' : '다가오는 마감';
+  for (const [id, on] of [['schedule-tab', view !== 'usage'], ['usage-tab', view === 'usage']]) {
+    const tab = document.getElementById(id);
+    tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1;
+  }
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+  if (view === 'usage') document.dispatchEvent(new Event('confcal:usage')); else render();
+}
+function goView(next) {
+  if (next === view) return;
+  pushRoute({view: next});
+  noticeEl.hidden = true;
+  showView(next);
+  scrollTo(0, 0);
+}
+function applyRoute(returning = false) {
+  const route = readRoute(), state = history.state;
+  if (state && 'q' in state) {
+    search.value = state.q; ({listShown, pastShown} = state); pastEl.open = state.pastOpen;
+    // 처음 여는 쪽은 저장된 필터를, 되돌아온 자리는 떠날 때의 필터를 쓴다.
+    if (returning && state.filters) { useFilters(state.filters); catBox.value = activeCat || ''; saveFilters(); }
+  }
+  noticeEl.hidden = true;
+  showView(route.view);
+  if (state && 'y' in state) scrollTo(0, state.y);
+  if (route.conf === null || !DATA_LOADED) return;
+  const found = ROWS.find(d => d.acronym === route.conf && (route.year ? String(d._edition) === route.year : !d._edition));
+  if (found) { openModal(found, false); return; }
+  noticeEl.textContent = '이 주소의 학회를 찾지 못했습니다. 아래 목록에서 학회를 골라 주세요.';
+  noticeEl.hidden = false;
+}
+document.querySelector('.view-switch').addEventListener('click', e => {
+  const b = e.target.closest('[data-view]');
+  if (b) goView(b.dataset.view);
+});
+addEventListener('popstate', () => {
+  if (closingDetail) {
+    closingDetail = false;
+    if (queuedRoute) { const route = queuedRoute; queuedRoute = null; pushRoute(...route); }
+    return;
+  }
+  const wasOpen = !modal.hidden, route = readRoute();
+  if (wasOpen) hideModal();
+  if (wasOpen && route.conf === null && route.view === view) return;   // 상세만 닫으면 뒤의 목록은 그대로다
+  applyRoute(true);
+});
+addEventListener('pagehide', rememberPlace);
+// 새로고침은 pagehide 때 적은 자리를 버리므로, 움직임이나 조건이 멎을 때마다 적어 둔다.
+let placeTimer = 0;
+function rememberSoon() { clearTimeout(placeTimer); placeTimer = setTimeout(rememberPlace, 150); }
+for (const type of ['scroll', 'input', 'change', 'click', 'toggle']) document.addEventListener(type, rememberSoon, {capture: true, passive: true});
+
+// 밤을 넘겨 열어 둔 화면이 어제의 D-day 를 말하지 않게 한다.
+document.addEventListener('visibilitychange', () => {
+  const now = new Date();
+  if (document.hidden || ymd(now) === ymd(TODAY)) return;
+  TODAY.setTime(now.setHours(0, 0, 0, 0));
+  todayEl.textContent = ymd(TODAY);
+  if (view !== 'usage') render();
+});
 
 
 // ── 월별 개최 분포 (chart 레이어 = chart-js 4.5.1) ──────────
@@ -745,7 +1017,7 @@ function loadMonthChart() {
   document.head.append(script);
 }
 function renderMonthChart(rows) {
-  if (!figureEl) return;
+  if (view !== 'events') return;
   const dated = rows.filter(hasDatedSchedule);
   if (!dated.length) { figureEl.hidden = true; return; }
   figureEl.hidden = false;
@@ -833,8 +1105,8 @@ document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = ConfcalI
 showSearchMode(SEARCH.mode, SEARCH.note);
 restoreFilters();
 renderCategoryOptions();
-render();
 todayEl.textContent = ymd(TODAY);
+applyRoute();
 
 // CSS updates the DOM automatically; the canvas needs its colours read again.
 new MutationObserver(() => renderMonthChart(getFiltered().rows)).observe(document.documentElement, {

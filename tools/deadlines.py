@@ -3,7 +3,7 @@ import datetime as dt
 import re
 
 DATE = re.compile(r'(?:(\d{4})[-./])?(\d{1,2})[-./](\d{1,2})')
-TIME = re.compile(r'\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AoE|UTC(?:[+-]\d{1,2})?|PST|PDT|PT|HST|KST))?|\b\d{1,2}시|\b(?:AoE|UTC(?:[+-]\d{1,2})?|PST|PDT|PT|HST|KST)\b', re.I | re.ASCII)
+TIME = re.compile(r'\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AP]M\b)?(?:\s*(?:AoE|UTC(?:[+-]\d{1,2})?|PST|PDT|PT|HST|KST))?|\b\d{1,2}시|(?:자정|정오)(?:\s*(?:AoE|UTC(?:[+-]\d{1,2})?|PST|PDT|PT|HST|KST))?|\b(?:AoE|UTC(?:[+-]\d{1,2})?|PST|PDT|PT|HST|KST)\b', re.I | re.ASCII)
 ACTION = re.compile(r'마감|기한|제출|초록|최종본|최종논문|수정본|회신|등록|얼리버드|제안|의향서|발표 신청|영상 미리보기|Papers?|Posters?|TMECH|보충자료|E-Rights|본문|rebuttal|리뷰털|Late[- ]Breaking|camera-ready', re.I)
 EXCLUDED = re.compile(r'통보|통지|공지|리뷰 공개|최종 리뷰|접수 개시|오픈|결정|조건부 채택|최종 채택|초청 및/')
 
@@ -27,7 +27,9 @@ def kind_of(label):
 def action_deadlines(item):
     result = []
     process = item.get('paperProcess') or []
-    global_time = time_in(next((t for t in process if '모든 마감' in t), '')) or item.get('timezone') or ''
+    global_time = time_in(next((t for t in process if '모든 마감' in t), ''))
+    # timezone 필드는 구조화된 초록·논문 마감의 것이다. 다른 행동의 마감에 옮겨 적지 않는다.
+    zones = {item.get(field): item.get('timezone') or '' for field in ('abstractDeadline', 'paperDeadline') if item.get(field)}
 
     def add(date, label, kind, detail, time=''):
         if not isinstance(date, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date): return
@@ -70,7 +72,7 @@ def action_deadlines(item):
                 if date and not EXCLUDED.search(label) and ACTION.search(label):
                     last = dates[i]
                     end_index = dates[i+1].start() if i+1 < len(dates) else len(part)
-                    time = time_in(part[last.end():end_index]) or global_time
+                    time = time_in(part[last.end():end_index]) or global_time or zones.get(date, '')
                     add(date, label, kind_of(label), text, time)
                 i += 1
     finals = {r['date'] for r in result if r['kind'] == '최종·수정'}

@@ -41,9 +41,40 @@
   "paperDeadline": "2026-05-06",
   "timezone": "AoE",
   "website": "https://neurips.cc/Conferences/2026",
-  "notes": "로봇 학습·강화학습 연구의 발표 경로. 목록의 NIPS는 명칭 변경 전 동일 시리즈다. 아젠다는 시드니 본행사 기간이며 애틀랜타·파리 위성 행사는 각각 2026.12.09–12.13이다.",
-  "keynotes": [],
-  "keynotesNote": "차기 개최판 연사 미확인",
+  "notes": "로봇 학습·강화학습 연구의 발표 경로. 목록의 NIPS는 명칭 변경 전 동일 시리즈다. 아젠다는 시드니 본행사 기간이며 애틀랜타·파리 위성 행사는 각각 2026.12.09–12.13이다. 2026-11-23 공식 확인: 메인의 새 Invited Speakers 링크에서 시드니 본행사 연사·소속·주제 확인. 2026-12-14 확인. 공식 Future Meetings는 2027 유럽, 2028 미국 서부만 밝혔다. 도시·날짜는 미발표.",
+  "keynotes": [
+    {
+      "name": "Tie-Yan Liu",
+      "affiliation": "Zhongguancun Academy",
+      "topic": "실세계 경험 확장과 산업 학습 루프"
+    },
+    {
+      "name": "Barbara E Engelhardt",
+      "affiliation": "Gladstone Institutes / Stanford University",
+      "topic": "두 문화 사이의 격차를 잇는 이유와 방법"
+    },
+    {
+      "name": "Satinder Singh",
+      "affiliation": "Google DeepMind / University of Michigan",
+      "topic": "더 나은 미래를 위한 AI"
+    },
+    {
+      "name": "Cheng Soon Ong",
+      "affiliation": "CSIRO / Australian National University",
+      "topic": "점수를 매길 것인가, 말 것인가"
+    },
+    {
+      "name": "Shannon Vallor",
+      "affiliation": "The University of Edinburgh",
+      "topic": "지식 상자: AI와 인식적 박탈"
+    },
+    {
+      "name": "José Hernández-Orallo",
+      "affiliation": "University of Cambridge / TU Valencia",
+      "topic": "AI 평가의 미래"
+    }
+  ],
+  "keynotesNote": "시드니 본행사 Invited Talks 6명·주제 공개(12/8–10). 주제는 한국어 요약. 위성 행사 연사는 별도.",
   "program": [
     "시드니: 12/6 엑스포 · 12/7 튜토리얼 · 12/8–10 본 학회 · 12/11–12 워크숍",
     "애틀랜타·파리 위성 행사: 12/9–13"
@@ -56,12 +87,29 @@
   ],
   "sources": [
     "https://neurips.cc/Conferences/2026",
-    "https://neurips.cc/Conferences/2026/Dates"
+    "https://neurips.cc/Conferences/2026/Dates",
+    "https://neurips.cc/virtual/2026/loc/sydney/eventlistwithbios/Invited%20Talk"
   ],
   "tags": [
     "로봇",
     "학습",
     "강화학습",
     "국제"
+  ],
+  "future": [
+    {
+      "year": 2027,
+      "location": "Europe",
+      "dates": null,
+      "confidence": "tentative",
+      "source": "https://neurips.cc/Conferences/FutureMeetings"
+    },
+    {
+      "year": 2028,
+      "location": "Western United States",
+      "dates": null,
+      "confidence": "tentative",
+      "source": "https://neurips.cc/Conferences/FutureMeetings"
+    }
   ]
 }

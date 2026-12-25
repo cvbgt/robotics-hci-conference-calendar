@@ -38,7 +38,7 @@
   "registration": "등록 2027년 2월 초 오픈 예정 · 얼리버드 2027.03.31",
   "regDeadline": "2027-03-31",
   "website": "https://2027.ieee-icra.org/",
-  "notes": "주제 'Forging an Ecosystem of Innovation: Building a Collaborative Robotics Community'. 로봇공학 플래그십.",
+  "notes": "주제 'Forging an Ecosystem of Innovation: Building a Collaborative Robotics Community'. 로봇공학 플래그십. 2026-11-23 공식 확인: Satellite Conference Center 결과 통보가 11월 30일로 변경됨. 2026-11-30 공식 확인: Arts in Robotics 제출 마감이 2027년 1월 8일 23:59 PST로 연장됨. 2026-12-07 확인. 연장 공지에 명시된 Community Building Day 신청 마감과 행사일을 반영했다.",
   "keynotes": [],
   "keynotesNote": "2027 연사 미발표",
   "program": [
@@ -53,9 +53,9 @@
     "저자 등록 2027-03-05 · 얼리버드 2027-03-31 · 일반 등록 2027-05-14",
     "워크숍·튜토리얼 본제안 마감(연장) 2026-11-02 (PaperPlaza) · 채택 통보 2027-01-31",
     "저널 논문 발표 전환 마감 2026-12-31",
-    "Satellite Conference Center 신청 마감 2026-11-10 (PT) · 결과 통보 2026-11-15",
-    "Community Building Day 신청 마감 2026-11-30 (23:59 PST) · 통보 2027-01-31 · 행사 2027-05-26",
-    "Arts in Robotics 초록 OpenReview 제출 마감 2026-12-01 (23:59 PST) · 통보 2027-01-31 · 최종 자료 제출 2027-04-05"
+    "Satellite Conference Center 신청 마감 2026-11-10 (PT) · 결과 통보 2026-11-30",
+    "Community Building Day 신청 마감(연장) 2026-12-18 (23:59 PST) · 통보 2027-01-31 · 행사 2027-05-27",
+    "Arts in Robotics 초록 OpenReview 제출 마감(연장) 2027-01-08 (23:59 PST) · 통보 2027-01-31 · 최종 자료 제출 2027-04-05"
   ],
   "sources": [
     "https://2027.ieee-icra.org/",
@@ -65,7 +65,9 @@
     "https://2027.ieee-icra.org/announcements/call-for-satellite-conference-centers/",
     "https://2027.ieee-icra.org/contribute/call-for-art-in-robotics/",
     "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra/icra-venues-and-archive/",
-    "https://www.ieee-ras.org/event/2028-ieee-international-conference-on-robotics-and-automation-icra-74101/"
+    "https://www.ieee-ras.org/event/2028-ieee-international-conference-on-robotics-and-automation-icra-74101/",
+    "https://2027.ieee-icra.org/contribute/call-for-community-building-day/",
+    "https://2027.ieee-icra.org/announcements/call-for-community-building-day-submission-deadline-extended/"
   ],
   "future": [
     {

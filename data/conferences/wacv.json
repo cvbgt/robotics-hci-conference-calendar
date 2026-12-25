@@ -1,6 +1,6 @@
 {
   "acronym": "WACV",
-  "fullname": "IEEE/CVF Winter Conference on Applications of Computer Vision",
+  "fullname": "IEEE/CVF Winter Conference on Applications of Computer Vision (2027)",
   "kiise": "우수",
   "bk21": null,
   "excellentSources": [
@@ -18,10 +18,10 @@
   "start": "2027-01-04",
   "end": "2027-01-08",
   "dates": "2027.01.04 – 2027.01.08",
-  "location": "미정",
-  "registration": "미공개",
+  "location": "Disney Springs, Buena Vista, FL",
+  "registration": "일반 등록 진행 · 얼리버드 2026.11.07 (23:59 ET) 종료 · 최종 등록 마감 미공개",
   "website": "https://wacv.thecvf.com/",
-  "notes": "공식 목록 등재 확인. 등록·제출 마감은 미확인.",
+  "notes": "2026-11-23 공식 메인·등록 페이지에서 개최지와 등록 절차 확인. 호텔 안내는 Hilton Orlando, Lake Buena Vista를 명시한다. 일반 등록 최종 마감은 미공개. 2026-12-14 확인. 키노트 3명과 데모 모집(12.18 마감)이 공개됐다. 2026-12-21 확인. 공식 메인에서 발표 영상 마감, 키노트 페이지에서 Mohit Bansal의 강연 제목을 확인했다.",
   "tags": [
     "비전"
   ],
@@ -33,10 +33,39 @@
   "repSources": [],
   "repAsOf": null,
   "sources": [
-    "https://wacv.thecvf.com/"
+    "https://wacv.thecvf.com/",
+    "https://wacv.thecvf.com/Conferences/2027/Pricing2",
+    "https://wacv.thecvf.com/Conferences/2027/Hotels",
+    "https://wacv.thecvf.com/Conferences/2027/Keynotes",
+    "https://wacv.thecvf.com/Conferences/2027/CallForDemos"
   ],
   "future": [],
-  "keynotes": [],
-  "program": [],
-  "paperProcess": []
+  "keynotes": [
+    {
+      "name": "Dinesh Manocha",
+      "affiliation": "University of Maryland, College Park",
+      "topic": "Beyond the Demo: Autonomous Navigation Meets the Real World"
+    },
+    {
+      "name": "Mohit Bansal",
+      "affiliation": "UNC Chapel Hill",
+      "topic": "Directors and World Simulators: Long-Horizon Video Reasoning and Generation"
+    },
+    {
+      "name": "Sara Beery",
+      "affiliation": "MIT",
+      "topic": "AI-Enabled Understanding of Changing Global Biodiversity"
+    }
+  ],
+  "program": [
+    "워크숍 2027.01.04–05 · 본 학회 2027.01.06–08",
+    "대면 개최 및 온라인 참가 선택 가능"
+  ],
+  "paperProcess": [
+    "논문 게재에는 Author 유형 등록 필요 · Virtual·Workshop 유형 등록만으로는 논문 게재 불가",
+    "데모 신청서(1쪽 제안) 제출 마감 2026-12-18 (23:59 AoE) · 통보 2026-12-21 · 현장 시연만 허용",
+    "포스터·구두 발표 YouTube 영상 제출 마감 2026-12-22 (AoE)"
+  ],
+  "regDeadline": "2026-11-07",
+  "keynotesNote": "키노트 3명 (01.06·07·08 08:30 EST 각 1명). 주제는 공식 발표 제목."
 }

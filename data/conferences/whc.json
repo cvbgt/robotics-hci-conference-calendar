@@ -22,26 +22,36 @@
   "category": "국제-햅틱HCI",
   "start": "2027-07-13",
   "end": "2027-07-16",
-  "dates": "2027.07.13 – 07.16 (주요 일정 잠정)",
+  "dates": "2027.07.13 – 07.16",
   "location": "Boston, MA, USA",
-  "registration": "등록 마감 미공개 · 논문 초록 2027.01.31 / 본문 02.05 (잠정)",
+  "registration": "등록 마감 미공개 · 논문 초록 2027.01.29 / 본문 2027.02.05",
   "website": "https://2027.worldhaptics.org/",
-  "notes": "격년(홀수년) 개최. 2026년판 없음 → 차기 2027년. 햅틱 최고 권위.",
-  "keynotes": [],
-  "keynotesNote": "미발표 (공개 예정)",
+  "notes": "격년(홀수년) 개최. 2026년판 없음 → 차기 2027년. 햅틱 최고 권위. 2026-11-23 공식 확인: 메인 Important Dates에서 초록 01.29·WiP 05.07 확인. 현재 안내에는 잠정 표시가 없으며 등록 페이지는 공개 예정 상태. 2026-12-07 확인. 메인 Important Dates에서 최종본 마감 5월 21일을 확인했다. 2026-12-21 확인. 공식 홈페이지의 Conference Updates에 Ed Colgate와 Hiroo Iwata가 기조연사로 발표됐다. 등록 안내는 아직 공개 전이다.",
+  "keynotes": [
+    {
+      "name": "Ed Colgate",
+      "affiliation": "",
+      "topic": ""
+    },
+    {
+      "name": "Hiroo Iwata",
+      "affiliation": "",
+      "topic": ""
+    }
+  ],
+  "keynotesNote": "공식 홈페이지에 기조연사 2명 공개. 소속과 발표 주제는 미확인.",
   "program": [
     "Long/Regular Papers, Work-in-Progress, Hands-on Demonstrations, Haptic Design Showcase",
     "워크숍·튜토리얼 및 Student Innovation Challenge (세부 프로그램 미공개)"
   ],
   "paperProcess": [
-    "공식 주요 일정은 잠정(TENTATIVE)이며 변경 가능",
-    "워크숍·튜토리얼 의향서 2027-01-15 · 본제안 2027-04-02",
-    "Long/Regular Papers 초록 마감 2027-01-31 · 본문 마감 2027-02-05 · 채택 통보 2027-04-20",
-    "Student Innovation Challenge 제안 2027-03-26",
-    "Work-in-Progress 마감 2027-05-14",
+    "워크숍·튜토리얼 의향서 제출 마감 2027-01-15 · 본제안 제출 마감 2027-04-02",
+    "Long/Regular Papers 초록 마감 2027-01-29 · 본문 마감 2027-02-05 · 채택 통보 2027-04-20",
+    "Student Innovation Challenge 제안 마감 2027-03-26",
+    "Work-in-Progress 제출 마감 2027-05-07",
     "Previously Published Papers(PPP) 제출 마감 2027-05-14",
-    "Hands-on Demonstrations·Haptic Design Showcase 마감 2027-05-07",
-    "최종본(camera-ready) 마감 2027-05-14"
+    "Hands-on Demonstrations·Haptic Design Showcase 제출 마감 2027-05-07",
+    "최종본(camera-ready) 제출 마감 2027-05-21"
   ],
   "sources": [
     "https://2027.worldhaptics.org/",

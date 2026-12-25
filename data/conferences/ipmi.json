@@ -18,10 +18,10 @@
   "start": "2027-06-27",
   "end": "2027-07-02",
   "dates": "2027.06.27 – 2027.07.02",
-  "location": "Lake Stukely, QC, Canada",
-  "registration": "미공개",
+  "location": "Lake Stukely, QC, Canada (Jouvence Conference Centre)",
+  "registration": "채택 논문마다 별도 등록 필요 · 등록 마감 미공개",
   "website": "https://2027.ipmi-conf.org/",
-  "notes": "공식 목록 등재 확인. 등록·제출 마감은 미확인.",
+  "notes": "2026-12-07 공식 CFP 확인. 선정된 우수 논문을 위한 Medical Image Analysis 특집호가 확정됐다. 2026-12-21 확인. 새 심사자 안내에서 1월 11일은 심사 의견 제출 기한으로 확인했다. 저자용 제출 일정은 그대로다.",
   "tags": [
     "의료·재활"
   ],
@@ -38,5 +38,12 @@
   "future": [],
   "keynotes": [],
   "program": [],
-  "paperProcess": []
+  "paperProcess": [
+    "OpenReview 이중 익명 심사. Springer LNCS 형식 12쪽 이내(참고문헌 제외), 보충자료 제출 불가",
+    "초록 제출 마감 2026-12-07 (AoE) · 논문 제출 마감 2026-12-14 (연장 없음)",
+    "심사 종료 2027-01-11 · 토론 기간 2027-01-18~01-29 · 채택 통보 2027-02-15",
+    "AI를 이용한 교정은 허용하며 번역 등 구조 변경은 공개해야 한다. AI로 본문 단락을 생성하는 것은 금지한다."
+  ],
+  "abstractDeadline": "2026-12-07",
+  "paperDeadline": "2026-12-14"
 }

@@ -34,26 +34,44 @@
   "end": "2027-02-11",
   "dates": "2027.02.08 – 02.11",
   "location": "Helsinki, Finland (Helsinki Congress Paasitorni)",
-  "registration": "얼리버드 2027.01.09 · 일반 2027.02.01",
+  "registration": "등록 접수 중 · 얼리버드 2027.01.09 · 일반 2027.02.01",
   "regDeadline": "2027-01-09",
   "abstractDeadline": "2026-08-13",
   "paperDeadline": "2026-08-20",
   "timezone": "AoE",
   "website": "https://iui.acm.org/2027/",
-  "notes": "AI와 HCI의 접점을 다루며 지능형 인터페이스 연구와 연결된다. 공식 등록 표의 Early/Standard 날짜를 해당 2027 개최판에 적용한다.",
-  "keynotes": [],
-  "keynotesNote": "차기 개최판 연사 미확인",
+  "notes": "AI와 HCI의 접점을 다루며 지능형 인터페이스 연구와 연결된다. 공식 등록 표의 Early/Standard 날짜를 해당 2027 개최판에 적용한다. 2026-11-30 공식 확인: 등록 개시와 키노트 2명·소속·주제 확인. 등록 마감은 기존 일정 유지. 2026-12-07 확인. 최종본 제출 안내에 트랙별 마감과 PCS 제출 절차가 공개됐다. 2026-12-21 확인. 최종본 안내에서 포스터·데모의 면제 분량 기준에 참고문헌 제외가 명시됐다.",
+  "keynotes": [
+    {
+      "name": "Roderick Murray-Smith",
+      "affiliation": "University of Glasgow",
+      "topic": "인간의 주도성·공유 자율성·상호작용 자유를 위한 지능형 인터랙션 설계"
+    },
+    {
+      "name": "Giuseppe Riccardi",
+      "affiliation": "University of Trento",
+      "topic": "대화형 AI의 진화적 도약과 핵심 능력·활용의 과제"
+    }
+  ],
+  "keynotesNote": "2월 9일 Roderick Murray-Smith · 2월 11일 Giuseppe Riccardi. 주제는 한국어 요약.",
   "program": [],
   "paperProcess": [
     "초록 제출 마감 2026-08-13 (AoE)",
     "논문 제출 마감 2026-08-20 (AoE)",
     "포스터·데모 제출 마감 2026-11-10 (AoE)",
+    "Doctoral Consortium 최종본 마감 2026-12-07 (AoE)",
+    "정규 논문 최종본 마감(연장) 2026-12-10 (AoE) · 튜토리얼·워크숍 요약 최종본 마감 2026-12-10 (AoE)",
+    "포스터·데모 통보 2026-12-14 · 최종본 마감 2026-12-18 (AoE)",
+    "교신저자가 eRights를 작성하고 TAPS 교정본을 승인한 뒤 접근성 태그를 추가해 PCS에 최종 제출",
+    "포스터·데모 최종본은 참고문헌을 제외한 4쪽 이내에 한해 논문 게재료(APC) 면제",
     "얼리버드 등록 마감 2027-01-09",
     "일반 등록 마감 2027-02-01"
   ],
   "sources": [
     "https://iui.acm.org/2027/",
-    "https://iui.acm.org/2027/registration/"
+    "https://iui.acm.org/2027/registration/",
+    "https://iui.acm.org/2027/keynotes/",
+    "https://iui.acm.org/2027/camera-ready-instructions/"
   ],
   "tags": [
     "HCI",

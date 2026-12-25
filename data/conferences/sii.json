@@ -18,10 +18,10 @@
   "end": "2027-01-14",
   "dates": "2027.01.11 – 01.14",
   "location": "Kobe, Japan (Kobe International Conference Center)",
-  "registration": "얼리버드 등록 2026.12.19 (PT) 마감 · 저자 등록은 최종본 마감과 동일(저자에게 개별 공지)",
-  "regDeadline": "2026-12-19",
+  "registration": "얼리버드 등록 2026.12.18 (PT) 마감 · 12.19부터 일반 요금 · 저자 등록은 최종본 마감과 동일(저자에게 개별 공지)",
+  "regDeadline": "2026-12-18",
   "website": "https://sii2027.sice-si.org/",
-  "notes": "로봇·메카트로닉스 시스템 통합 학회 — 로봇 파운데이션 모델·로봇 학습 키노트 포함.",
+  "notes": "로봇·메카트로닉스 시스템 통합 학회 — 로봇 파운데이션 모델·로봇 학습 키노트 포함. 2026-12-14 확인. 등록 페이지의 얼리버드 마감이 12월 19일에서 18일로 바뀌었다.",
   "keynotes": [
     {
       "name": "Yoshihisa Ijiri",

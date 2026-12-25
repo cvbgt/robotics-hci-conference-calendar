@@ -35,22 +35,10 @@
     }
   }
 
-  function selectTab(tab) {
-    for (const item of tabs) {
-      const selected = item === tab;
-      item.setAttribute('aria-selected', String(selected));
-      item.tabIndex = selected ? 0 : -1;
-      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
-    }
-    document.querySelector('.site-footer').hidden = !panel.hidden;
-    const url = new URL(location.href);
-    url.hash = panel.hidden ? '' : 'usage';
-    history.replaceState(null, '', url);
-    if (!panel.hidden) loadSheet();
-  }
+  const openTab = tab => goView(tab.id === 'usage-tab' ? 'usage' : lastSchedule);
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('click', () => openTab(tab));
     tab.addEventListener('keydown', event => {
       let next;
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') next = tabs[1 - index];
@@ -59,9 +47,11 @@
       if (!next) return;
       event.preventDefault();
       next.focus();
-      selectTab(next);
+      openTab(next);
     });
   });
   retry.addEventListener('click', loadSheet);
-  if (location.hash === '#usage') selectTab(tabs[1]);
+  // 보이고 감추는 일과 주소는 app.js 의 showView 가 맡고, 여기서는 처음 열릴 때 내용을 받는다.
+  document.addEventListener('confcal:usage', loadSheet);
+  if (!panel.hidden) loadSheet();
 })();

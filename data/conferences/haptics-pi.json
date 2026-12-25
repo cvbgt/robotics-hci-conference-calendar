@@ -1,6 +1,6 @@
 {
   "acronym": "Haptics PI",
-  "fullname": "제4회 한국햅틱스학회 PI Symposium (2026)",
+  "fullname": "제5회 한국햅틱스학회 PI Symposium (2027)",
   "csrankings": null,
   "scholarTop20": null,
   "kiise": null,
@@ -12,20 +12,36 @@
   "repSources": [],
   "repAsOf": "2026-11-20",
   "category": "국내",
-  "start": "2026-01-28",
-  "end": "2026-01-30",
-  "dates": "2026.01.28 – 01.30",
-  "location": "여수 소노캄 호텔",
-  "registration": "미정",
-  "website": "https://www.haptics.or.kr/symposium/2026/home.php",
-  "notes": "주제 '햅틱스와 Physical AI'. PI급 연구자 초청 Closed Session. 다음 회차 미발표.",
+  "start": "2027-01-20",
+  "end": "2027-01-22",
+  "dates": "2027.01.20 – 01.22",
+  "location": "제주 (그랜드 하얏트 제주)",
+  "registration": "사전등록 마감 2026.12.18 · 학회 홈페이지 로그인 후 신청·납부",
+  "website": "https://www.haptics.or.kr/symposium/2027/home.php",
+  "notes": "2026-11-30 공식 2027판 확인. 주제 '햅틱스와 디지털 헬스'. PI급 연구자 교류 심포지엄. 호텔 내 세부 행사장과 일부 연사·발표자는 추후 안내하며 프로그램은 변경될 수 있다.",
   "sources": [
     "https://www.haptics.or.kr/symposium/",
-    "https://www.haptics.or.kr/symposium/2026/home.php"
+    "https://www.haptics.or.kr/symposium/2027/home.php",
+    "https://www.haptics.or.kr/symposium/2027/registration.php",
+    "https://www.haptics.or.kr/symposium/2027/program.php",
+    "https://www.haptics.or.kr/symposium/2027/venue.php"
   ],
   "tags": [
     "햅틱",
     "국내",
     "심포지엄"
+  ],
+  "regDeadline": "2026-12-18",
+  "paperProcess": [],
+  "keynotes": [
+    {
+      "name": "정규환 (Kyu-Hwan Jung)",
+      "affiliation": "성균관대학교 · 삼성서울병원",
+      "topic": "의료 AI의 지각·추론에서 체화 지능으로의 발전과 향후 방향"
+    }
+  ],
+  "keynotesNote": "1월 21일 기조강연: 정규환 공개, 두 번째 연사 미정.",
+  "program": [
+    "햅틱스와 디지털 헬스 · 촉각 인터페이스·햅틱 렌더링·감각 보조/재활·햅틱 인터랙션 연구 발표와 토론 (프로그램안)"
   ]
 }

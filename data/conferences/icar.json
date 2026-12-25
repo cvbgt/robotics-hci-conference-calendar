@@ -18,17 +18,17 @@
   "end": "2027-07-16",
   "dates": "2027.07.12 – 07.16",
   "location": "Zagreb, Croatia (University of Zagreb, FER)",
-  "registration": "등록 미공개 · 논문 마감 2027.03.21 (IEEE RAS 일정)",
+  "registration": "등록 미공개 · 논문 마감 확인필요",
   "website": "https://2027.ieee-icar.org/",
-  "notes": "1983년부터 이어진 RAS 로봇 학회 — 2027 주제 'Deep Tech Robotics and Embodied AI'(생체의료·소프트 로봇 중심).",
+  "notes": "1983년부터 이어진 RAS 로봇 학회 — 2027 주제 'Deep Tech Robotics and Embodied AI'(생체의료·소프트 로봇 중심). 2026-12-07 확인. 대회 홈페이지는 논문 마감을 2027년 3월 14일, IEEE RAS는 3월 21일로 공지한다. 확정 마감은 미정이다.",
   "keynotes": [],
   "keynotesNote": "2027 연사 미발표",
   "program": [
     "주제: Deep Tech Robotics and Embodied AI — 바이오메디컬·바이오로보틱스·소프트 로봇",
-    "세부 프로그램 미발표 (공식 사이트 구축 중)"
+    "세부 프로그램 미발표"
   ],
   "paperProcess": [
-    "논문 마감 2027-03-21 (IEEE RAS 일정) — 공식 사이트는 아직 템플릿 문구라 RAS 일정을 따름",
+    "논문 제출 마감 확인필요 (대회 홈페이지와 IEEE RAS 일정 불일치)",
     "채택 통보·최종본 일정 미공개"
   ],
   "sources": [
@@ -39,6 +39,8 @@
   "tags": [
     "로봇",
     "학습",
-    "국제"
-  ]
+    "국제",
+    "확인필요"
+  ],
+  "paperDeadline": null
 }

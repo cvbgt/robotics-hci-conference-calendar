@@ -1,6 +1,6 @@
 {
   "acronym": "i3D",
-  "fullname": "ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games",
+  "fullname": "ACM SIGGRAPH Symposium on Interactive 3D Graphics and Games (2027)",
   "kiise": "우수",
   "bk21": true,
   "excellentSources": [
@@ -24,16 +24,15 @@
     }
   ],
   "category": "국제-그래픽스",
-  "start": null,
-  "end": null,
-  "dates": "미정",
-  "location": "미정",
+  "start": "2027-05-24",
+  "end": "2027-05-26",
+  "dates": "2027.05.24 – 05.26",
+  "location": "Philadelphia, PA, USA (Cesium)",
   "registration": "미공개",
   "website": "https://i3dsymposium.org/2027/",
-  "notes": "공식 목록 등재 확인. 등록·제출 마감은 미확인. 차기 개최 일정 미확인.",
+  "notes": "2026-12-21 공식 메인과 CFP 모두 5월 24–26일 필라델피아 Cesium 개최를 명시한다. 논문 마감은 2월 4일이며 등록 마감은 미공개다.",
   "tags": [
-    "그래픽스",
-    "확인필요"
+    "그래픽스"
   ],
   "csrankings": null,
   "scholarTop20": null,
@@ -43,10 +42,19 @@
   "repSources": [],
   "repAsOf": null,
   "sources": [
-    "https://i3dsymposium.org/2027/"
+    "https://i3dsymposium.org/2027/",
+    "https://i3dsymposium.org/2027/cfp.html"
   ],
   "future": [],
   "keynotes": [],
   "program": [],
-  "paperProcess": []
+  "paperProcess": [
+    "EasyChair 제출 · 본문 최대 16쪽(부록 포함, 참고문헌 제외) · 이중 익명 심사 · 저자 회신 절차 없음",
+    "논문 제출 마감 2027-02-04 (23:59 AoE)",
+    "채택 통보 2027-03-17 · 수정본 제출 마감 2027-04-02 (23:59 AoE)",
+    "출판용 최종본 제출 마감 2027-04-19 (23:59 AoE)",
+    "동작·애니메이션 기법은 영상 필수 · 채택 논문당 최소 저자 1명 등록·현장 발표 필요"
+  ],
+  "paperDeadline": "2027-02-04",
+  "timezone": "AoE"
 }

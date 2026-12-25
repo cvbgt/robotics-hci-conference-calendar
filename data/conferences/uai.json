@@ -1,6 +1,6 @@
 {
   "acronym": "UAI",
-  "fullname": "Conference on Uncertainty in Artificial Intelligence",
+  "fullname": "Conference on Uncertainty in Artificial Intelligence (2027, 43rd)",
   "kiise": "우수",
   "bk21": true,
   "excellentSources": [
@@ -24,16 +24,15 @@
     }
   ],
   "category": "국제-AI·비전",
-  "start": null,
-  "end": null,
-  "dates": "미정",
-  "location": "미정",
+  "start": "2027-08-16",
+  "end": "2027-08-20",
+  "dates": "2027.08.16 – 08.20",
+  "location": "Toronto, Canada",
   "registration": "미공개",
   "website": "https://www.auai.org/",
-  "notes": "공식 목록 등재 확인. 등록·제출 마감은 미확인. 차기 개최 일정 미확인.",
+  "notes": "2026-12-21 AUAI 공식 홈페이지에서 제43회 UAI의 토론토 개최와 8월 16–20일 일정을 확인했다. 등록·논문 제출 마감은 미확인이다.",
   "tags": [
-    "AI·학습",
-    "확인필요"
+    "AI·학습"
   ],
   "csrankings": null,
   "scholarTop20": null,

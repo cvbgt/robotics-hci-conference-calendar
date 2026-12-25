@@ -27,10 +27,10 @@
   "start": "2026-12-14",
   "end": "2026-12-18",
   "dates": "2026.12.14 – 2026.12.18",
-  "location": "Osaka, Japan",
-  "registration": "미공개",
+  "location": "Osaka, Japan (Osaka International Convention Center / Grand Cube Osaka)",
+  "registration": "얼리버드·본 학회 저자 등록 마감 2026.10.07 · 이후 일반 등록 · 현장 체크인에 QR 코드 필요",
   "website": "https://accv2026.org/",
-  "notes": "공식 목록 등재 확인. 등록·제출 마감은 미확인.",
+  "notes": "2026-12-07 공식 행사·등록·키노트 안내 확인. 워크숍·튜토리얼은 12월 14–15일, 본 학회는 16–18일이다. 2026-12-21 확인. 공식 키노트 페이지에 Luc Van Gool의 강연 주제가 공개됐다.",
   "tags": [
     "비전"
   ],
@@ -42,10 +42,37 @@
   "repSources": [],
   "repAsOf": null,
   "sources": [
-    "https://accv2026.org/"
+    "https://accv2026.org/",
+    "https://accv2026.org/keynote-speakers/",
+    "https://accv2026.org/venue/",
+    "https://accv2026.org/registration/"
   ],
   "future": [],
-  "keynotes": [],
+  "keynotes": [
+    {
+      "name": "Luc Van Gool",
+      "affiliation": "INSAIT, Sofia University",
+      "topic": "로봇을 위한 3차원 장면 이해"
+    },
+    {
+      "name": "William T. Freeman",
+      "affiliation": "Massachusetts Institute of Technology",
+      "topic": "시각 연구의 과학적 방법과 40년에 걸친 접이식 구조 연구"
+    },
+    {
+      "name": "Kyoung Mu Lee",
+      "affiliation": "Seoul National University",
+      "topic": "영상 내용과 활용 목적을 고려한 복원"
+    }
+  ],
   "program": [],
-  "paperProcess": []
+  "paperProcess": [
+    "워크숍·튜토리얼 제안 마감 2026-06-28 (23:59 GMT)",
+    "논문 등록 마감 2026-07-03 (23:59 GMT) · 논문 제출 마감 2026-07-05 (23:59 GMT) · 보충자료 제출 마감 2026-07-08 (23:59 GMT)",
+    "데모 초록 마감 2026-08-06 (23:59 GMT)",
+    "저자 회신 마감 2026-09-02 (23:59 GMT) · 채택 통보 2026-09-20 · 최종본 제출 마감 2026-10-04 (23:59 GMT)",
+    "본 학회 저자 등록·납부 마감 2026-10-07 · 출판되는 워크숍 논문 저자 등록·납부 마감 2026-10-31"
+  ],
+  "regDeadline": "2026-10-07",
+  "paperDeadline": "2026-07-05"
 }

@@ -1,6 +1,6 @@
 {
   "acronym": "ECAI",
-  "fullname": "European Conference on Artificial Intelligence",
+  "fullname": "European Conference on Artificial Intelligence (2027, 30th)",
   "kiise": null,
   "bk21": true,
   "excellentSources": [
@@ -15,16 +15,15 @@
     }
   ],
   "category": "국제-AI·비전",
-  "start": null,
-  "end": null,
-  "dates": "미정",
-  "location": "미정",
-  "registration": "미공개",
-  "website": "https://www.eurai.org/ecai",
-  "notes": "공식 목록 등재 확인. 등록·제출 마감은 미확인. 차기 개최 일정 미확인.",
+  "start": "2027-10-02",
+  "end": "2027-10-07",
+  "dates": "2027.10.02 – 10.07",
+  "location": "Athens, Greece (School of Science, NKUA / Megaron Athens International Conference Center)",
+  "registration": "등록 마감 미공개",
+  "website": "https://ecai2027.org/index.html",
+  "notes": "2026-12-07 EurAI와 행사 홈페이지 확인. 10월 2–3일 아테네대학교에서 사전 행사를 열고, 4–7일 메가론에서 본 학회를 연다.",
   "tags": [
-    "AI·학습",
-    "확인필요"
+    "AI·학습"
   ],
   "csrankings": null,
   "scholarTop20": null,
@@ -34,10 +33,21 @@
   "repSources": [],
   "repAsOf": null,
   "sources": [
-    "https://www.eurai.org/ecai"
+    "https://www.eurai.org/ecai",
+    "https://ecai2027.org/index.html",
+    "https://www.eurai.org/applications/ecai-call-papers",
+    "https://www.eurai.org/applications/ecai-call-tutorials"
   ],
   "future": [],
   "keynotes": [],
   "program": [],
-  "paperProcess": []
+  "paperProcess": [
+    "워크숍·튜토리얼 제안 마감 2027-02-15 · 튜토리얼 통보 2027-03-15 · 워크숍 통보 2027-03-30",
+    "메인 트랙·PAIS 초록 등록 마감 2027-04-26 · 논문 제출 마감 2027-04-30",
+    "메인 트랙은 초록 등록 필수, 이중 익명 심사. 본문 7쪽과 참고문헌·윤리 성명 2쪽 이내",
+    "PAIS 데모 제출 마감 2027-05-20",
+    "메인 트랙 1차 통보 2027-06-11 · 저자 회신 2027-06-26~06-30 · 최종 통보 2027-07-16"
+  ],
+  "abstractDeadline": "2027-04-26",
+  "paperDeadline": "2027-04-30"
 }

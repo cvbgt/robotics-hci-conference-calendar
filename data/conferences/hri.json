@@ -19,9 +19,9 @@
   "end": "2027-03-12",
   "dates": "2027.03.08 – 03.12",
   "location": "Santa Clara, CA, USA",
-  "registration": "등록 마감 미공개 · Videos/Demos·SDC 마감 2026.11.20",
+  "registration": "등록 개시일 미정 · 얼리버드(등록·결제) 2027.01.22 · 저자 등록 2027.02.08 · 일반 요금 02.22까지",
   "website": "https://humanrobotinteraction.org/2027/",
-  "notes": "HRI 대표 학회. 2027년 테마: Innovative HRI.",
+  "notes": "HRI 대표 학회. 2027년 테마: Innovative HRI. 2026-12-14 확인. 등록 안내 페이지에서 얼리버드 01.22와 저자 등록 02.08 마감을 확인했다. 등록 개시일은 미정.",
   "keynotes": [],
   "keynotesNote": "2027년 키노트 미발표",
   "program": [
@@ -38,16 +38,19 @@
     "Workshops/Tutorials 제안 2026-10-05 (통보 2026-11-19) · Industry White Papers 2026-10-10",
     "HRI Pioneers 마감 2026-10-18 · 통보 2026-12-11",
     "Videos/Demos·Student Design Competition 마감 2026-11-20 · 통보 2026-12-18",
-    "Late Breaking Reports 마감 2026-12-08 · 통보 2027-01-13 · 최종본 2027-01-25"
+    "Late Breaking Reports 마감 2026-12-08 · 통보 2027-01-13 · 최종본 2027-01-25",
+    "채택 논문당 저자 1명 본 학회 등록 마감 2027-02-08 (일반 등록 1건이 논문 2편까지 포함)"
   ],
   "sources": [
     "https://humanrobotinteraction.org/2027/",
     "https://humanrobotinteraction.org/2027/submissions/",
-    "https://humanrobotinteraction.org/2027/short-contributions/"
+    "https://humanrobotinteraction.org/2027/short-contributions/",
+    "https://humanrobotinteraction.org/2027/registration-information/"
   ],
   "tags": [
     "HRI",
     "국제",
     "톱티어"
-  ]
+  ],
+  "regDeadline": "2027-01-22"
 }

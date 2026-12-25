@@ -32,16 +32,27 @@
   "start": "2027-03-08",
   "end": "2027-03-12",
   "dates": "2027.03.08 – 03.12",
-  "location": "Goa, India",
+  "location": "Goa, India (Holiday Inn Resort Goa, Mobor Beach)",
   "registration": "얼리버드 2027.01.24 · 본 학회 저자등록 2027.01.17",
   "regDeadline": "2027-01-24",
   "abstractDeadline": null,
   "paperDeadline": "2026-09-18",
   "timezone": "AoE",
   "website": "https://percom.org/",
-  "notes": "퍼베이시브 컴퓨팅의 센서 시스템·스마트 기기 연구를 다룬다. 로컬 조회는 403이었으나 공식 페이지 본문은 웹 조회로 확인했다. 네트워크 기능 자체보다 웨어러블·환경 센싱 시스템 연구와의 관련성으로 수록한다.",
-  "keynotes": [],
-  "keynotesNote": "차기 개최판 연사 미확인",
+  "notes": "퍼베이시브 컴퓨팅의 센서 시스템·스마트 기기 연구를 다룬다. 로컬 조회는 403이었으나 공식 페이지 본문은 웹 조회로 확인했다. 네트워크 기능 자체보다 웨어러블·환경 센싱 시스템 연구와의 관련성으로 수록한다. 2026-12-07 공식 행사장·키노트 안내를 확인했다. 2026-12-14 확인. 웹 조회로 Dates 확인: PhD Forum 마감 12월 22일로 연장, 아티팩트 일정 공개.",
+  "keynotes": [
+    {
+      "name": "Albrecht Schmidt",
+      "affiliation": "LMU Munich",
+      "topic": "퍼베이시브 컴퓨팅에서 일상 속 공생형 AI로의 전환"
+    },
+    {
+      "name": "Flora Salim",
+      "affiliation": "UNSW Sydney",
+      "topic": "의미·동작·위상을 이용한 개방 환경 센서 추론"
+    }
+  ],
+  "keynotesNote": "공식 키노트 페이지에 연사 2명과 강연 주제가 공개됐다.",
   "program": [],
   "paperProcess": [
     "논문 등록 마감(연장) 2026-09-11 (AoE)",
@@ -53,14 +64,17 @@
     "워크숍 논문 마감(연장) 2026-11-30 (23:59 AoE)",
     "WiP 논문 마감(연장) 2026-12-02 (23:59 AoE)",
     "데모 제출 마감 2026-12-08 (AoE)",
-    "PhD Forum 초록 마감 2026-12-07 (23:59 AoE)",
+    "PhD Forum 초록 마감(연장) 2026-12-22 (22:59 AoE) · 통보 2027-01-11",
     "부대 행사 최종본 마감 2027-01-24 (AoE)",
-    "부대 행사 저자 등록·얼리버드 마감 2027-01-24 (AoE)"
+    "부대 행사 저자 등록·얼리버드 마감 2027-01-24 (AoE)",
+    "아티팩트 제출 마감 2027-01-15 (AoE) · 배지 통보 2027-02-08 · 최종본 2027-02-14 (AoE)"
   ],
   "sources": [
     "https://percom.org/",
     "https://percom.org/dates/",
-    "https://percom.org/registration-instructions/"
+    "https://percom.org/registration-instructions/",
+    "https://percom.org/conference-venue/",
+    "https://percom.org/keynote-speakers/"
   ],
   "tags": [
     "센서",

@@ -18,9 +18,9 @@
   "end": "2027-06-24",
   "dates": "2027.06.20 – 06.24",
   "location": "Stockholm, Sweden (Stockholm Waterfront)",
-  "registration": "등록 미오픈 · 초록 마감 2026.12.08",
+  "registration": "등록 미오픈 · Late News 초록 마감 2027.03.09 (23:59 HST)",
   "website": "https://transducers-eurosensors2027.org/",
-  "notes": "MEMS·센서·마이크로시스템 최상위(격년·홀수년). 2027은 EUROSENSORS XXXIX와 공동 개최. 공식 홈페이지 제목과 본문 모두 6/20–24로 일치.",
+  "notes": "MEMS·센서·마이크로시스템 최상위(격년·홀수년). 2027은 EUROSENSORS XXXIX와 공동 개최. 공식 홈페이지 제목과 본문 모두 6/20–24로 일치. 2026-12-21 확인. 공식 Deadlines에 Late News 일정이 추가됐다. 모든 마감은 하와이 시각 23:59이다.",
   "keynotes": [
     {
       "name": "Daoxin Dai",
@@ -38,12 +38,14 @@
       "topic": "A Vision for a Semiconductor Quantum Processor"
     }
   ],
-  "keynotesNote": "Plenary 연사 3명과 발표 주제 공개. 주제는 공식 발표 제목.",
+  "keynotesNote": "Plenary 연사 3명과 발표 주제 공개. 주제는 공식 발표 제목. 별도 초청 발표는 Sunil Bhave(Purdue)의 3차원 미세가공 RF 소자, My Hedhammar(KTH)의 조직 모형용 재조합 실크, Jan Gerrit Korvink(KIT)의 소형 핵자기공명 기술이다.",
   "paperProcess": [
     "초록 PDF 마감 2026-12-08 (23:59 HST)",
     "채택 통보 2027-02-15",
-    "저자 수락 회신 2027-02-23",
-    "최종 논문 마감 2027-04-13 (23:59 HST)"
+    "일반 초록 저자 수락 회신 마감 2027-02-23 (23:59 HST)",
+    "Late News 초록 PDF 제출 마감 2027-03-09 (23:59 HST, 연장 없음) · 채택 통보 2027-03-30",
+    "Late News 저자 수락 회신 마감 2027-04-02 (23:59 HST)",
+    "일반·Late News 최종 논문 마감 2027-04-13 (23:59 HST)"
   ],
   "sources": [
     "https://transducers-eurosensors2027.org/",

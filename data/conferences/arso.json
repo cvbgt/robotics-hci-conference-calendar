@@ -21,32 +21,37 @@
   "registration": "저자 등록 2027.02.05 · 얼리버드 등록 2027.02.12 마감",
   "regDeadline": "2027-02-12",
   "website": "https://2027.ieee-arso.org/",
-  "notes": "로봇의 사회적 영향·인간 중심 로봇 단일 트랙 학회 — HRI 2027(03.08–12, Santa Clara) 직후 같은 지역 개최.",
+  "notes": "로봇의 사회적 영향·인간 중심 로봇 단일 트랙 학회 — HRI 2027(03.08–12, Santa Clara) 직후 같은 지역 개최. 2026-11-23 공식 확인: 새 키노트 페이지와 Stanford Day 프로그램을 대조해 연사 역할·장소 확인. 2026-12-07 확인. 논문과 조직 세션 제안의 연장 마감은 12월 15일이다. 2026-12-14 확인. 조직 세션 제안 마감이 2027년 1월 22일로 다시 연장됐다. 논문 마감은 12월 15일 유지. 2026-12-21 확인. 키노트 안내에 3월 13일 연사 Jinny Rhee가 추가됐다.",
   "keynotes": [
     {
-      "name": "Oussama Khatib",
-      "affiliation": "Stanford University (Stanford Robotics Center)",
+      "name": "Jinny Rhee",
+      "affiliation": "California State University, Long Beach",
       "topic": ""
     },
     {
-      "name": "Steve Cousins",
-      "affiliation": "Stanford Robotics Center (Executive Director)",
+      "name": "Giorgio Metta",
+      "affiliation": "Italian Institute of Technology (IIT)",
       "topic": ""
     },
     {
       "name": "Allison Okamura",
       "affiliation": "Stanford University",
       "topic": ""
+    },
+    {
+      "name": "Oussama Khatib",
+      "affiliation": "Stanford University (Stanford Robotics Center)",
+      "topic": ""
     }
   ],
-  "keynotesNote": "03.15 Stanford 키노트 3명 공개 · 03.13–14 키노트 연사·주제 미공개",
+  "keynotesNote": "03.13 Jinny Rhee · 03.14 Giorgio Metta · 03.15 Allison Okamura·Oussama Khatib. 발표 주제는 미공개. Steve Cousins는 패널 참가자.",
   "program": [
     "03.13–14 Hyatt Centric Mountain View: 논문 세션·키노트·산업 패널",
-    "03.15 Stanford: 키노트·시상·고령자 대상 인간 중심 로봇 패널·데모·Stanford Robotics Center 투어"
+    "03.15 Stanford: Huang Engineering Center Mackenzie Room(300) 키노트·시상·고령자 대상 인간 중심 로봇 패널 · Packard Building 데모·Stanford Robotics Center 투어"
   ],
   "paperProcess": [
     "PaperPlaza 제출 · 이중 익명 심사 · 일반 논문 4–6쪽(IEEE Xplore) / 포지션 페이퍼 2–4쪽",
-    "논문·조직 세션 제안 마감 2026-12-01",
+    "논문 제출 마감(연장) 2026-12-15 · 조직 세션 제안 마감(재연장) 2027-01-22",
     "채택 통보 2027-01-31",
     "저자 등록 2027-02-05 · 최종본 2027-02-15 (최대 8쪽, 추가 요금)"
   ],
@@ -54,11 +59,14 @@
     "https://2027.ieee-arso.org/",
     "https://2027.ieee-arso.org/contribute/",
     "https://2027.ieee-arso.org/program/",
-    "https://www.ieee-ras.org/event/2027-ieee-international-conference-on-advanced-robotics-and-its-social-impacts-arso-73046/"
+    "https://www.ieee-ras.org/event/2027-ieee-international-conference-on-advanced-robotics-and-its-social-impacts-arso-73046/",
+    "https://2027.ieee-arso.org/keynote-speakers/",
+    "https://src.stanford.edu/arso2027"
   ],
   "tags": [
     "로봇",
     "HRI",
     "국제"
-  ]
+  ],
+  "paperDeadline": "2026-12-15"
 }

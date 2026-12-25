@@ -19,15 +19,47 @@
   "registration": "등록 진행 · 할인 등록 2027.03.05까지",
   "regDeadline": "2027-03-05",
   "website": "https://spie.org/conferences-and-exhibitions/smart-structures-nde",
-  "notes": "EAPAD(전기활성 고분자 액추에이터·센서·장치)에서 전기접착·유전 탄성체·전극 제작·소프트로봇을 명시적으로 모집. 표시 기간은 전체 심포지엄이며 EAPAD 개별 세션 시간표는 미발표.",
-  "keynotes": [],
-  "keynotesNote": "EAPAD 2027 키노트 미확인",
+  "notes": "EAPAD(전기활성 고분자 액추에이터·센서·장치)에서 전기접착·유전 탄성체·전극 제작·소프트로봇을 명시적으로 모집. 표시 기간은 전체 심포지엄 기준이다. 2026-12-07 공식 행사 홈페이지에서 전체 심포지엄 플레너리 연사 4명을 확인했다. 2026-12-14 확인. 프로그램이 공개돼 화요일 플레너리 연사와 EAPAD 키노트를 확인했다. EAPAD 세션은 3월 22–24일이다. 2026-12-21 확인. EAPAD 상세 프로그램에 세션 장소가 공개됐고 시각은 PT로 표시된다.",
+  "keynotes": [
+    {
+      "name": "Martin Kaltenbrunner",
+      "affiliation": "Johannes Kepler University Linz",
+      "topic": "Sustainable soft robotic systems"
+    },
+    {
+      "name": "Elicia Maine",
+      "affiliation": "Simon Fraser University",
+      "topic": "DeepTech innovation through entrepreneurial capabilities"
+    },
+    {
+      "name": "Megan McGovern",
+      "affiliation": "General Motors Co",
+      "topic": ""
+    },
+    {
+      "name": "H. Felix Wu",
+      "affiliation": "U.S. Department of Energy",
+      "topic": ""
+    },
+    {
+      "name": "Zheng Liu",
+      "affiliation": "University of British Columbia Okanagan",
+      "topic": ""
+    },
+    {
+      "name": "Qiming Zhang",
+      "affiliation": "The Pennsylvania State University",
+      "topic": ""
+    }
+  ],
+  "keynotesNote": "전체 심포지엄 플레너리. 월요일 Martin Kaltenbrunner·Elicia Maine, 화요일 Megan McGovern·H. Felix Wu, 수요일 Zheng Liu·Qiming Zhang. EAPAD 키노트: Philipp Rothemund(Univ. Stuttgart) 'Powering soft machines: From HASEL artificial muscles to energy harvesters' (03.22 13:40 PT).",
   "program": [
+    "EAPAD (Conference 14580) 2027.03.22–24 · Pavilion Ballroom C · Philipp Rothemund 키노트 03.22 13:40–14:10 PT",
     "EAPAD: 전기활성 고분자 구동·감지, 전기접착, 소프트 센서, 전극·구동 회로",
     "EAP/Soft Robotics-in-Action 시연 및 시상 · 소프트 메카트로닉스·웨어러블 관련 학회 공동 개최"
   ],
   "paperProcess": [
-    "초록 제출 마감 2026-09-30 (공식 안내상 지연 제출 접수 중, 추가 마감 미공개)",
+    "초록 제출 마감 2026-09-30 (종료 · 지연 제출 안내 삭제됨)",
     "EAP/Soft Robotics-in-Action 시연 제안 마감 2026-10-21 (23:59 PDT)",
     "채택 통보·프로그램 공개 2026-12-07",
     "학생 논문상 신청·확장초록 제출 마감 2027-01-11 (23:59 PT) · 최종 후보 통보 2027-02-10",

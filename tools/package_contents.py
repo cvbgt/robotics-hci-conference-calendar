@@ -68,7 +68,7 @@ def prepare(root, target):
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, dst)
     page = target / 'index.html'
-    page.write_text(page.read_text().replace('<!--board-mark-->', ''), encoding='utf-8')
+    page.write_text(page.read_text().replace('<!--board-mark-->', '').replace('<!--surface-links-->', ''), encoding='utf-8')
     # Older browser preferences and vendor metadata use a private prefix.
     for name in ['assets/theme-toggle.js', 'vendor/manifest.json']:
         p = target / name

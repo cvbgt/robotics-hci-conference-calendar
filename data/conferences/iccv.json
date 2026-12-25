@@ -36,10 +36,10 @@
   "start": null,
   "end": null,
   "dates": "미정",
-  "location": "미정",
+  "location": "Hong Kong (Hong Kong Convention and Exhibition Centre)",
   "registration": "미공개",
   "website": "https://iccv.thecvf.com/",
-  "notes": "공식 목록 등재 확인. 등록·제출 마감은 미확인. 차기 개최 일정 미확인. 공식 홈페이지 안의 기간 표기가 서로 달라 일정 재확인 필요.",
+  "notes": "2026-11-30 공식 홈페이지에서 Hong Kong Convention and Exhibition Centre 개최지 확인. 상단은 2027년 10월 3–7일, Venue 본문은 10월 2–8일로 서로 달라 개최일은 미정 유지. 등록 마감은 미공개. 2026-12-07 확인. 워크숍과 데모 공모의 마감·통보일이 공개됐다.",
   "tags": [
     "비전",
     "확인필요"
@@ -52,10 +52,15 @@
   "repSources": [],
   "repAsOf": null,
   "sources": [
-    "https://iccv.thecvf.com/"
+    "https://iccv.thecvf.com/",
+    "https://iccv.thecvf.com/Conferences/2027/CallForWorkshops",
+    "https://iccv.thecvf.com/Conferences/2027/CallForDemos"
   ],
   "future": [],
   "keynotes": [],
   "program": [],
-  "paperProcess": []
+  "paperProcess": [
+    "워크숍 제안 마감 2027-02-17 (AoE) · 채택 통보 2027-03-24",
+    "데모 제안 마감 2027-07-15 · 채택 통보 2027-08-15"
+  ]
 }

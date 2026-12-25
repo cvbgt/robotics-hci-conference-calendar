@@ -1,6 +1,6 @@
 {
   "acronym": "SIGGRAPH",
-  "fullname": "ACM SIG International Conference on Computer Graphics and Interactive Techniques",
+  "fullname": "ACM SIG International Conference on Computer Graphics and Interactive Techniques (SIGGRAPH 2027)",
   "kiise": "최우수",
   "bk21": true,
   "excellentSources": [
@@ -30,7 +30,7 @@
   "location": "Anaheim, California, USA",
   "registration": "미공개",
   "website": "https://s2027.siggraph.org/",
-  "notes": "공식 목록 등재 확인. 등록·제출 마감은 미확인.",
+  "notes": "2026-12-07 Technical Papers 공고와 행사 홈페이지에서 제출 단계별 마감과 Computer Animation Festival 마감을 확인했다. 등록 마감과 키노트는 미공개. 2026-12-21 확인. Technical Papers 본문과 일정표 모두 Fast Forward 영상 마감을 6월 25일에서 18일로 앞당겼다.",
   "tags": [
     "그래픽스"
   ],
@@ -42,10 +42,28 @@
   "repSources": [],
   "repAsOf": null,
   "sources": [
-    "https://s2027.siggraph.org/"
+    "https://s2027.siggraph.org/",
+    "https://s2027.siggraph.org/program/technical-papers/"
   ],
   "future": [],
   "keynotes": [],
-  "program": [],
-  "paperProcess": []
+  "program": [
+    "컨퍼런스 2027.08.08–12 · 전시 2027.08.10–12"
+  ],
+  "paperProcess": [
+    "Technical Papers 초록·저자 명단 제출 마감 2027-01-21 (22:00 UTC)",
+    "논문·보충자료 또는 해당 파일의 MD5 제출 마감 2027-01-28 (22:00 UTC)",
+    "MD5에 대응하는 파일 업로드 및 공동저자별 이해충돌·전문 분야·심사 약정 제출 마감 2027-01-29 (22:00 UTC)",
+    "Technical Papers 저자 회신 마감 2027-03-15 (22:00 UTC) · 채택 통보 2027-04-05",
+    "수정본 제출 마감 2027-05-04 (22:00 UTC) · 최종본 마감 2027-05-11 (22:00 UTC)",
+    "Papers Fast Forward 사전 녹화 영상 제출 마감 2027-06-18 (22:00 UTC)",
+    "Art Papers 장문·단문 제출 마감 2027-01-19",
+    "Art Gallery·Technical Workshops 제출 마감 2027-02-02",
+    "Talks·Production Sessions·Panels·Courses·Educator’s Forum 제출 마감 2027-02-23",
+    "Real-Time Live!·Spatial Storytelling·Immersive Pavilion·Emerging Technologies 제출 마감 2027-02-23",
+    "Computer Animation Festival 제출 마감 2027-03-23",
+    "Posters·Student Research Competition 제출 마감 미공개"
+  ],
+  "abstractDeadline": "2027-01-21",
+  "paperDeadline": "2027-01-28"
 }

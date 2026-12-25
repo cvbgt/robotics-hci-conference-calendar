@@ -1,6 +1,6 @@
 {
   "acronym": "InfoVis",
-  "fullname": "IEEE Conference on Information Visualization",
+  "fullname": "IEEE Conference on Information Visualization (2027)",
   "kiise": null,
   "bk21": true,
   "excellentSources": [
@@ -17,11 +17,11 @@
   "category": "국제-그래픽스",
   "start": null,
   "end": null,
-  "dates": "미정",
-  "location": "미정",
+  "dates": "미정 (2027)",
+  "location": "Chicago, Illinois, USA",
   "registration": "미공개",
   "website": "https://ieeevis.org/year/2026/welcome",
-  "notes": "공식 목록 등재 확인. 등록·제출 마감은 미확인. 차기 개최 일정 미확인.",
+  "notes": "2026-11-23 IEEE VIS 공식 Upcoming Years에서 2027 Chicago와 2028–2031 개최지 확인. 개최일·세부 장소·등록·제출 마감은 미공개. 이 항목은 동일 공식 출처의 IEEE VIS 개최지 안내를 사용한다.",
   "tags": [
     "그래픽스",
     "확인필요"
@@ -36,7 +36,36 @@
   "sources": [
     "https://ieeevis.org/year/2026/welcome"
   ],
-  "future": [],
+  "future": [
+    {
+      "year": 2028,
+      "location": "Seoul, South Korea",
+      "dates": null,
+      "confidence": "confirmed",
+      "source": "https://ieeevis.org/year/2026/welcome"
+    },
+    {
+      "year": 2029,
+      "location": "Knoxville, TN, USA",
+      "dates": null,
+      "confidence": "confirmed",
+      "source": "https://ieeevis.org/year/2026/welcome"
+    },
+    {
+      "year": 2030,
+      "location": "Salt Lake City, UT, USA",
+      "dates": null,
+      "confidence": "confirmed",
+      "source": "https://ieeevis.org/year/2026/welcome"
+    },
+    {
+      "year": 2031,
+      "location": "Atlanta, GA, USA",
+      "dates": null,
+      "confidence": "confirmed",
+      "source": "https://ieeevis.org/year/2026/welcome"
+    }
+  ],
   "keynotes": [],
   "program": [],
   "paperProcess": []

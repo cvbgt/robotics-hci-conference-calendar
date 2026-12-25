@@ -36,7 +36,7 @@
   "location": "Athens, Greece (Megaron Athens International Conference Centre / Harokopio University)",
   "registration": "등록 미공개 · Extended Abstract 마감 2026.12.04 (AoE)",
   "website": "https://roboticsconference.org/",
-  "notes": "단일 트랙 최상위 로봇 학회 — ICRA/IROS와 함께 필수.",
+  "notes": "단일 트랙 최상위 로봇 학회 — ICRA/IROS와 함께 필수. 2026-11-23 공식 확인: 메인 Important Dates에 워크숍 사전 제안 마감 12월 20일 추가. 2026-12-07 확인. CFP의 연구윤리 및 최종본 제출 요건을 반영했다.",
   "keynotes": [],
   "keynotesNote": "2027 연사 미발표",
   "program": [
@@ -48,7 +48,9 @@
     "1단계 Extended Abstract 6쪽(본문 5쪽+참고문헌 1쪽) 마감 2026-12-04 AoE",
     "1차 결정 2027-02-05 · rebuttal 2027-02-12 · 2단계 초청 및 Extension Charter 2027-02-26",
     "2단계 최종논문(참고문헌 제외 8쪽) 2027-04-16 · 보충자료 2027-04-19",
-    "채택 통보 2027-04-30 · camera-ready 2027-05-14 (모두 AoE)"
+    "채택 통보 2027-04-30 · camera-ready 2027-05-14 (모두 AoE)",
+    "워크숍 사전 제안 제출 마감 2026-12-20 (23:59 AoE)",
+    "중복 투고·허위 인용 또는 데이터·심사 조작 지시는 거절 또는 철회 사유다. 논문에서 공개하기로 약속한 코드·데이터는 최종본 제출까지 공개해야 한다."
   ],
   "sources": [
     "https://roboticsconference.org/",
